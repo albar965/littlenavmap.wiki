@@ -1,6 +1,4 @@
-# Translating
-
-First of all: Thank your for your interest in contributing to _Little Navmap_!
+**First of all: Thank your for your interest in contributing to _Little Navmap_!**
 
 ## About translating the Manual
 
