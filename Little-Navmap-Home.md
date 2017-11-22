@@ -8,4 +8,4 @@
 
 * [Help wanted](https://github.com/albar965/littlenavmap/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) - a list of tickets showing where contributions are welcome
 * [Creating Simple Themes](https://albar965.gitbooks.io/little-navmap-user-manual/content/en/CUSTOMIZE.html)
-* [Translating Little Navmap](https://github.com/albar965/littlenavmap/wiki/Notes-for-Translators)
+* [Translating Little Navmap](https://github.com/albar965/littlenavmap/wiki/Translating)
