@@ -1,0 +1,1 @@
+* [Translating](https://github.com/albar965/littlenavmap/wiki/Notes-for-Translators)
