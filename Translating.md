@@ -2,9 +2,9 @@
 
 ## Translating the Manual
 
-Get an account at https://www.gitbook.com and contact me so I can add you as a collaborator. Then checkout the book source using Git. Alternatively, I can send you the source Markup files of the book.
+Get an account at [Gitbook](https://www.gitbook.com) and contact me so I can add you as a collaborator. Then clone the book source using Git. Make sure to checkout the correct branch. Alternatively, I can send you the source Markup files of the book.
 
-You have to change the Markup sources of the manual since these are the source for all other formats like the website and the PDF.
+**You have to change the Markup sources of the manual since these are the source for all other formats like the website and the PDF.**
 
 ## Translating the Program
 
@@ -40,7 +40,7 @@ Little Navmap Sources for the current/next release 1.8:
   * https://github.com/albar965/littlenavconnect/tree/release/1.8 
   * https://github.com/albar965/atools/tree/release/2.8 
 
-Click the green button on the top right and select `download`.
+Click the green button on the top right and select `Download`.
 
 ### Getting the Translation Files
 
@@ -48,13 +48,15 @@ There are three projects which contain translatable texts:
 
 * `littlenavmap` The main program.
 * `littlenavconnect` The networking program.
-* `atools` A library that is used by all above.
+* `atools` A library that is used by the two above.
 
 #### Option 1: Translation Files sent by EMail
+
 Ask me and I'll send you the files for your language. Copy `atools_XX.ts`, `littlenavconnect_XX.ts` and `littlenavmap_XX.ts` into the base directory of the extracted sources (besides `littlenavmap.pro` and `littlenavconnect.pro`).
 Once done send the files back to me.
 
 #### Option 2: Translation Files extracted from Sources
+
 Clone the three repositories `atools`, `littlenavconnect` and `littlenavmap`.
 Add you language to the project file to the `TRANSLATIONS` variable.
 Run `lupdate` to create the `*.ts` files.
@@ -91,6 +93,24 @@ Copy the `atools.qm` and the corresponding
 `*.qm` for the program (_Little Navconnect_ or _Little Navmap_) into the sub-directory `translations` besides the executable. 
 
 You can force the GUI language of _Little Navmap_ by adding `Language=XX` to the `[Options]` section in the `C:\Users\YOURUSERNAME\AppData\Roaming\ABarthel\little_navmap.ini` or `$HOME/.config/ABarthel/little_navmap.ini` file. `XX` is a two letter language code like `en`, `de` or `fr`.
+
+### Updating on new Program Versions
+
+Texts will changed or be added during continued development of the program and when new versions arrive. If a translation is not available the program will show the English text or phrase during runtime.
+
+Therefore it is needed to update the translations from time to time.
+
+#### Option 1: Per e-mail
+
+I run the `lupdate` tool on the translation files and send you the updates which will contain a few new untranslated texts. Translate, test, send back and we are done.
+
+#### Option 1: Per Git
+
+1. Update the cloned Git repositories and switch to the right branch like `release/1.8` that directs to betas and releases.
+2. Run `lupdate *.pro` in each program directory to extract new texts from the sources.
+3. Translate.
+4. Test using.
+5. Create a pull request on Github and I'll merge your changes back.
 
 ## About Phrases and Text
 
