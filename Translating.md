@@ -35,6 +35,7 @@ You can also download the _Little Navmap_ sources for the latest version. It is 
 translating by showing the windows and dialogs in _Qt Linguist_.
 
 Little Navmap Sources for the current/next release 1.8: 
+
   * https://github.com/albar965/littlenavmap/tree/release/1.8 
   * https://github.com/albar965/littlenavconnect/tree/release/1.8 
   * https://github.com/albar965/atools/tree/release/2.8 
@@ -42,6 +43,12 @@ Little Navmap Sources for the current/next release 1.8:
 Click the green button on the top right and select `download`.
 
 ### Getting the Translation Files
+
+There are three projects which contain translatable texts: 
+
+* `littlenavmap` The main program.
+* `littlenavconnect` The networking program.
+* `atools` A library that is used by all above.
 
 #### Option 1: Translation Files sent by EMail
 Ask me and I'll send you the files for your language. Copy `atools_XX.ts`, `littlenavconnect_XX.ts` and `littlenavmap_XX.ts` into the base directory of the extracted sources (besides `littlenavmap.pro` and `littlenavconnect.pro`).
@@ -59,7 +66,7 @@ Once done create a pull request on Github.
 
 The `*.ts` are the files where the translations
 will be stored. These are simple text files and can be saved as a
-`*.qm` by Qt Linguist using the `Release Translations` function.
+`*.qm` by Qt Linguist using the `File` -> `Release` function.
 
 Open the files with _Qt Linguist_ (`C:\Qt\5.9.1\mingw53_32\bin\linguist.exe`).
 On Linux the command line tools can be found in `$HOME/Qt/5.9.1/gcc_64/bin`
@@ -75,6 +82,15 @@ Users can just add the package to the program directory and the program will sho
 If you check out my sources you can load the project into _Qt Creator_.
 The linguist then even shows the dialogs and windows graphically. No
 compiling needed and much easier to orientate.
+
+### Testing
+
+You need a compiled/binary version of the program which can be a release, beta or development version. These can be either publicly available version or one I send you by mail.
+
+Copy the `atools.qm` and the corresponding 
+`*.qm` for the program (_Little Navconnect_ or _Little Navmap_) into the sub-directory `translations` besides the executable. 
+
+You can force the GUI language of _Little Navmap_ by adding `Language=XX` to the `[Options]` section in the `C:\Users\YOURUSERNAME\AppData\Roaming\ABarthel\little_navmap.ini` or `$HOME/.config/ABarthel/little_navmap.ini` file. `XX` is a two letter language code like `en`, `de` or `fr`.
 
 ## About Phrases and Text
 
