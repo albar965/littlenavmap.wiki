@@ -1,71 +1,80 @@
 **First of all: Thank your for your interest in contributing to _Little Navmap_!**
 
-## About translating the Manual
+## Translating the Manual
 
 Get an account at https://www.gitbook.com and contact me so I can add you as a collaborator. Then checkout the book source using Git. Alternatively, I can send you the source Markup files of the book.
 
-## About translating the Program
+You have to change the Markup sources of the manual since these are the source for all other formats like the website and the PDF.
 
-### Installation
+## Translating the Program
 
-You have to install the whole Qt development environment unfortunately
+### Tools Installation
+
+You have to install the whole Qt development environment 
 since the translator tools are not available standalone.
 
 Note that you do not have to buy Qt. Neither did I and that is
-perfectly ok if you develop open source software according to their license.
+perfectly OK if you develop open source software according to their license.
 
-The installer is harmless and puts everything into `$HOME/Qt`. No need to
+The installer is harmless and puts everything into `$HOME/Qt` or `C:\Qt`. No need to
 run it with `su` or `sudo` on Linux. It will not change anything in the system.
 Have a look at the attached image for installation options.
 
 **Download links:**
 
-Windows: http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe
+Windows: [qt-unified-windows-x86-online.exe](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe)
 
-Linux 64 bit: http://download.qt.io/archive/qt/5.9/5.9.1/qt-opensource-linux-x64-5.9.1.run
+Linux 64 bit: [qt-opensource-linux-x64-5.9.1.run](http://download.qt.io/archive/qt/5.9/5.9.1/qt-opensource-linux-x64-5.9.1.run)
 
-Or, here for all versions: http://download.qt.io/archive/qt/
+Or, here for all versions: [Qt Archive](http://download.qt.io/archive/qt/)
 
-The Qt installation contains the translator tool Qt Linguist and a few other command line tools. 
-Note that there is no need to create an account during installation. Just skip this part.
+The Qt installation contains the translator tool _Qt Linguist_ and a few other command line tools. 
+Note that there is no need to create an account during installation. Skip this part.
 
-You can also download the Little Navmap sources for the latest version. It is not needed but helps
-translating by showing the windows and dialogs in Qt Linguist.
+You can also download the _Little Navmap_ sources for the latest version. It is not needed but helps
+translating by showing the windows and dialogs in _Qt Linguist_.
 
-Little Navmap Sources for the current/next release: 
+Little Navmap Sources for the current/next release 1.8: 
   * https://github.com/albar965/littlenavmap/tree/release/1.8 
   * https://github.com/albar965/littlenavconnect/tree/release/1.8 
   * https://github.com/albar965/atools/tree/release/2.8 
 
-Click the green button on the top right and select "download".
+Click the green button on the top right and select `download`.
 
-Copy the files `atools_XX.ts`, `littlenavconnect_XX.ts` and `littlenavmap_XX.ts` (I'll send you these by mail) into the base directory of the extracted sources (besides `littlenavmap.pro` and `littlenavconnect.pro`) and open it with Qt Linguist (`C:\Qt\5.9.1\mingw53_32\bin\linguist.exe`).
-On Linux the command line tools can be found in `$HOME/Qt/5.9.1/gcc_64/bin`
+### Getting the Translation Files
+
+#### Option 1: Translation Files sent by EMail
+Ask me and I'll send you the files for your language. Copy `atools_XX.ts`, `littlenavconnect_XX.ts` and `littlenavmap_XX.ts` into the base directory of the extracted sources (besides `littlenavmap.pro` and `littlenavconnect.pro`).
+Once done send the files back to me.
+
+#### Option 2: Translation Files extracted from Sources
+Clone the three repositories `atools`, `littlenavconnect` and `littlenavmap`.
+Add you language to the project file to the `TRANSLATIONS` variable.
+Run `lupdate` to create the `*.ts` files.
+Once done create a pull request on Github.
 
 ### Translation Process
 
-Qt Linguist manual for translators: http://doc.qt.io/qt-5/linguist-translators.html
-Read this if you are not familiar with Qt Linguist. The linguist uses a quite intelligent and time saving workflow. It is really build to translate thousands of phrases and has a lot of checks and validation logic in it.
+[Overview of the Translation Process](http://doc.qt.io/qt-5/linguist-overview.html).
 
 The `*.ts` are the files where the translations
 will be stored. These are simple text files and can be saved as a
-`*.qm` by Qt Linguist using the `Release Translations` function. You can get these from the Git repository or I can send them by email.
+`*.qm` by Qt Linguist using the `Release Translations` function.
 
-Once done you can send me all files back to me and I can add it to the next release or 
+Open the files with _Qt Linguist_ (`C:\Qt\5.9.1\mingw53_32\bin\linguist.exe`).
+On Linux the command line tools can be found in `$HOME/Qt/5.9.1/gcc_64/bin`
+
+[Qt Linguist manual for translators](http://doc.qt.io/qt-5/linguist-translators.html). 
+**Read this if you are not familiar with _Qt Linguist_.** The linguist uses a quite intelligent and time saving workflow. It is really build to translate thousands of phrases and has a lot of checks and validation logic in it.
+
+Once done I can add it to the next release or 
 build a download package from it which I can put on my webpage and you can also put it on yours.
 
-Users can just add the package to the program directory and it will show up in their language.
+Users can just add the package to the program directory and the program will show up in their language.
 
-If you have not used the Qt Linguist before: You can mark your
-translations as finished (`Ctrl+Return`). Result is a green checkmark. 
-When I have a new version of my programs I'll merge the new texts into the `*.ts` files with
-`lupdate`, send the files to you and then you only have to search for
-unfinished translations.
-
-If you check out my sources you can load the project into Qt Creator.
+If you check out my sources you can load the project into _Qt Creator_.
 The linguist then even shows the dialogs and windows graphically. No
 compiling needed and much easier to orientate.
-
 
 ## About Phrases and Text
 
