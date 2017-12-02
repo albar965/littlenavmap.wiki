@@ -55,9 +55,13 @@ There are three projects which contain translatable texts:
 Ask me and I'll send you the files for your language. Copy `atools_XX.ts`, `littlenavconnect_XX.ts` and `littlenavmap_XX.ts` into the base directory of the extracted sources (besides `littlenavmap.pro` and `littlenavconnect.pro`).
 Once done send the files back to me.
 
-#### Option 2: Translation Files extracted from Sources
+#### Option 2: Translation Files extracted from Sources (preferred method)
 
 Clone the three repositories `atools`, `littlenavconnect` and `littlenavmap`.
+
+Alternatively, if you do not want to use Git you can also download the sources from the release pages at Github.
+Release pages are here: [atools](https://github.com/albar965/atools/releases), [Little Navconnect](https://github.com/albar965/littlenavconnect/releases) and [Little Navmap](https://github.com/albar965/littlenavmap/releases).
+
 Add you language to the project file to the `TRANSLATIONS` variable.
 Run `lupdate` to create the `*.ts` files.
 Once done create a pull request on Github.
@@ -88,6 +92,8 @@ compiling needed and much easier to orientate.
 ### Testing
 
 You need a compiled/binary version of the program which can be a release, beta or development version. These can be either publicly available version or one I send you by mail.
+
+Create the `*.qm` files with Qt Linguist using: Main menu -> `File` -> `Release`
 
 Copy the `atools.qm` and the corresponding 
 `*.qm` for the program (_Little Navconnect_ or _Little Navmap_) into the sub-directory `translations` besides the executable. 
