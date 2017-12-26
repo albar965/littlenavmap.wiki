@@ -18,7 +18,9 @@ perfectly OK if you develop open source software according to their license.
 
 The installer is harmless and puts everything into `$HOME/Qt` or `C:\Qt`. No need to
 run it with `su` or `sudo` on Linux. It will not change anything in the system.
-Have a look at the attached image for installation options.
+
+#### Qt installation options for translators
+![Qt installation options for translators](https://albar965.github.io/images/qt_installation_options.jpg)
 
 **Download links:**
 
@@ -127,3 +129,11 @@ When you find an `&` you can assign it as it fits best into your language. It is
 Do not translate placeholders like `%dist%` or similar since i use these to add units like _nm_ or _meters_ into the text.
 
 You will also find carriage returns in text which are shown as `¶` and have to be kept. Also there is HTML text where you translate only the phases inside the HTML.
+
+## About Translating Texts
+
+Do not try to be creative or funny. Check other applications or web pages in your language to find common aviation or domain specific translations. 
+
+Check common and widely used applications like MS Word, LibreOffice or a web browser to find the meaning of terms like "Save as" in your language. Do not try to invent new phrases but keep it consistent.
+
+
