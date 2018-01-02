@@ -72,7 +72,7 @@ Release pages are here: [atools](https://github.com/albar965/atools/releases), [
 
 Add you language to the project file to the `TRANSLATIONS` variable.
 Run `lupdate` to create the `*.ts` files.
-Once done create a pull request on Github.
+Once done create a pull request on Github. See [here](https://github.com/albar965/littlenavmap/wiki/PullRequest) for information on pull requests.
 
 ### Translation Process
 
