@@ -2,6 +2,8 @@
 
 ## Translating the Manual
 
+The manual is written in [Markdown](https://toolchain.gitbook.com/syntax/markdown.html) on Gitbook which is a fairly easy formatting language saving a lot of time. From there all versions like online HTML, PDF or ePub are generated. 
+
 Get an account at [Gitbook](https://www.gitbook.com) and contact me so I can add you as a collaborator. Then clone the book source using Git. Make sure to checkout the correct branch. Alternatively, I can send you the source Markup files of the book.
 
 **You have to change the Markup sources of the manual since these are the base for all other formats like the website and the PDF.**
