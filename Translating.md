@@ -4,6 +4,8 @@
 
 The manual is written in [Markdown](https://toolchain.gitbook.com/syntax/markdown.html) on Gitbook which is a fairly easy formatting language saving a lot of time. From there all versions like online HTML, PDF or ePub are generated. 
 
+You can either use the online editor in Gitbook or you can use Git, checkout the sources and use one of the editors linked below. The Git,checkout and use editor solution is the preferred because the online editor makes it too easy to damage the code.
+
 Get an account at [Gitbook](https://www.gitbook.com) and contact me so I can add you as a collaborator. Then clone the book source using Git. Make sure to checkout the correct branch. Alternatively, I can send you the source Markup files of the book.
 
 **You have to change the Markup sources of the manual since these are the base for all other formats like the website and the PDF.**
