@@ -158,7 +158,7 @@ Look for `TODO` marks in the English `README.txt` template and replace the text.
 
 Then copy the whole `README.txt` file and translate the content of the file and the filename to your language (e.g. from `README.txt` to `LIESMICH.txt` or `LEAME.txt`). 
 
-Add the translation files and optional help files to the directory structure of the extracted template. The `README.txt` contains the file structure as a hint.
+Add the translation files and optional PDF help files to the directory structure of the extracted template. The `README.txt` contains the file structure as a hint. Only add the compiled `*.qm` files and *not* the sources (`*.ts`).
 
 Create a zip file with the full structure, your added translation files, help files, the `README.txt` and your translated `README.txt` file. Replace the `XX` in the zip file name with your language code (e.g. `fr`, `de_AT` or `pt_BR`).
 
