@@ -146,4 +146,22 @@ Do not try to be creative or funny. Check other applications or web pages in you
 
 Check common and widely used applications like MS Word, LibreOffice or a web browser to find the meaning of terms like "Save as" in your language. Do not try to invent new phrases but keep it consistent.
 
+## Creating a Translation Package
 
+A translation can be distributed as an add-on package if it was finished in the middle of a release cycle. 
+
+To build a package download the template here: [littlenavmap_translation_XX.zip](https://albar965.github.io/downloads/littlenavmap_translation_XX.zip)
+
+Extract the zip file.
+
+Look for `TODO` marks in the English `README.txt` template and replace the text. The rest of the file is generic for all translations. No need to change.
+
+Then copy the whole `README.txt` file and translate the content of the file and the filename to your language (e.g. from `README.txt` to `LIESMICH.txt` or `LEAME.txt`). 
+
+Add the translation files and optional help files to the directory structure of the extracted template. The `README.txt` contains the file structure as a hint.
+
+Create a zip file with the full structure, your added translation files, help files, the `README.txt` and your translated `README.txt` file. Replace the `XX` in the zip file name with your language code (e.g. `fr`, `de_AT` or `pt_BR`).
+
+Send the file to me so I can publish it on my [home page](https://albar965.github.io/) and add it to the latest release on the [Github Release Page](https://github.com/albar965/littlenavmap/releases).
+
+Feel free to publish the file on your own home page or send it to the local flight simulation sites in your home country.
