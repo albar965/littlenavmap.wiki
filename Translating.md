@@ -10,7 +10,7 @@ Get an account at [Gitbook](https://www.gitbook.com) and contact me so I can add
 
 **You have to change the Markup sources of the manual since these are the base for all other formats like the website and the PDF.**
 
-I do not recommend the Gitbook offline or online editor since it is slow and buggy according to my experience. Better check the code out with [Git](https://git-scm.com/) and use one of the editors below:
+I do not recommend the Gitbook offline or online editor since it is slow and buggy according to my experience. Better check the code out with [Git](https://git-scm.com) or [TortoiseGit](https://tortoisegit.org) and use one of the editors below:
 
 [Haroopad](http://pad.haroopress.com/) - Windows, macOS and Linux\
 [Remarkable](https://remarkableapp.github.io/) - Windows and Linux\
