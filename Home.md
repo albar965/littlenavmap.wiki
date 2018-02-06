@@ -8,6 +8,7 @@ This page is for contributors. Refer to the manual linked below if you are a use
 * [Gitbook Online Manuals](https://www.gitbook.com/@albar965)
 * [Support Forum at Avims](https://www.avsim.com/forums/forum/780-little-navmap-little-navconnect-little-logbook-support-forum/)
 * [Milestones](https://github.com/albar965/littlenavmap/milestones)
+* [Translation Packages](https://albar965.github.io/littlenavmaptranslations.html)
 
 All subject to change.
 
