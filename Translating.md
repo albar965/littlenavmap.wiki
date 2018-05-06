@@ -82,6 +82,9 @@ Once done create a pull request on Github. See [here](https://github.com/albar96
 
 [Overview of the Translation Process](http://doc.qt.io/qt-5/linguist-overview.html).
 
+Read this if you'd like to get and update the translation files yourself:\
+[Release Manager](https://doc.qt.io/qt-5/linguist-manager.html)
+
 The `*.ts` are the files where the translations
 will be stored. These are simple text files and can be saved as a
 `*.qm` by Qt Linguist using the `File` -> `Release` function.
