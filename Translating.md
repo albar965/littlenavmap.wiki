@@ -39,6 +39,10 @@ I do not recommend the GitBook offline or online editor since it is slow and bug
 
 There are more and you can also use a plain text editor.
 
+### Testing Locally
+
+If you have Linux you can install the Gitbook tools to test the manual on your computer. See [Toolchain setup](https://toolchain.gitbook.com/setup.html).
+
 ******
 
 ## Translating the Program
