@@ -4,17 +4,42 @@
 
 The manual is written in [Markdown](https://toolchain.gitbook.com/syntax/markdown.html) on Gitbook which is a fairly easy formatting language saving a lot of time. From there all versions like online HTML, PDF or ePub are generated. 
 
-You can either use the online editor in Gitbook or you can use Git, checkout the sources and use one of the editors linked below. The Git,checkout and use editor solution is the preferred because the online editor makes it too easy to damage the code.
-
-Get an account at [Gitbook](https://www.gitbook.com) and contact me so I can add you as a collaborator. Then clone the book source using Git. Make sure to checkout the correct branch. Alternatively, I can send you the source Markup files of the book.
-
 **You have to change the Markup sources of the manual since these are the base for all other formats like the website and the PDF.**
 
-I do not recommend the Gitbook offline or online editor since it is slow and buggy according to my experience. Better check the code out with [Git](https://git-scm.com) or [TortoiseGit](https://tortoisegit.org) and use one of the editors below:
+There are two ways to access the manual sources:
+
+### Check out from GitHub
+
+This is the preferred method since it allows to work with GitHub push requests and does not need an extra account on GitBook. 
+
+The two manual repositories are linked to GitBook and synchronized from GitHub to GitBook and vice versa:
+
+[Little Navmap User Manual](https://github.com/albar965/littlenavmap-manual)
+
+[Little Navconnect User Manual](https://github.com/albar965/littlenavconnect-manual)
+
+Check these out using Git (preferred method) or download them as a Zip archive.
+Once done issue a pull request or send me the translated sources.
+
+You can use [Git](https://git-scm.com) or [TortoiseGit](https://tortoisegit.org) to fetch the sources.
+
+### Check out from GitBook
+
+You can either use the online editor in GitBook or you can use Git, checkout the sources and use one of the editors linked below. The Git, checkout and use editor solution is the preferred because the online editor makes it too easy to damage the code.
+
+Get an account at [GitBook](https://www.gitbook.com) and contact me so I can add you as a collaborator. Then clone the book source using Git. Make sure to checkout the correct branch. Alternatively, I can send you the source Markup files of the book.
+
+I do not recommend the GitBook offline or online editor since it is slow and buggy according to my experience. Better check the code out with [Git](https://git-scm.com) or [TortoiseGit](https://tortoisegit.org) and use one of the editors below.
+
+### Markdown Editors
 
 [Haroopad](http://pad.haroopress.com/) - Windows, macOS and Linux\
 [Remarkable](https://remarkableapp.github.io/) - Windows and Linux\
 [ReText](https://github.com/retext-project/retext) - Linux
+
+There are more and you can also use a plain text editor.
+
+******
 
 ## Translating the Program
 
@@ -30,15 +55,20 @@ The installer is harmless and puts everything into `$HOME/Qt` or `C:\Qt`. No nee
 run it with `su` or `sudo` on Linux. It will not change anything in the system.
 
 #### Qt installation options for translators
+
+Note that the used Qt versions differs from the one shown in the picture. Currently 5.9.5 is used. Any 5.9 version should do.
+
 ![Qt installation options for translators](https://albar965.github.io/images/qt_installation_options.jpg)
 
 **Download links:**
 
-Windows: [qt-unified-windows-x86-online.exe](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe)
-
-Linux 64 bit: [qt-opensource-linux-x64-5.9.1.run](http://download.qt.io/archive/qt/5.9/5.9.1/qt-opensource-linux-x64-5.9.1.run)
+* Windows: [qt-unified-windows-x86-online.exe](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe)
+* Linux 64 bit: [qt-opensource-linux-x64-5.9.5.run](http://download.qt.io/archive/qt/5.9/5.9.5/qt-opensource-linux-x64-5.9.5.run)
+* macOS: [qt-opensource-mac-x64-5.9.5.dmg](https://download.qt.io/archive/qt/5.9/5.9.5/qt-opensource-mac-x64-5.9.5.dmg)
 
 Or, here for all versions: [Qt Archive](http://download.qt.io/archive/qt/)
+
+The translation tools are unfortunately not available standalone.
 
 The Qt installation contains the translator tool _Qt Linguist_ and a few other command line tools. 
 Note that there is no need to create an account during installation. Skip this part.
@@ -46,11 +76,11 @@ Note that there is no need to create an account during installation. Skip this p
 You can also download the _Little Navmap_ sources for the latest version. It is not needed but helps
 translating by showing the windows and dialogs in _Qt Linguist_.
 
-Little Navmap Sources for the current/next release 1.8: 
+Little Navmap Sources for the current/next release 2.0: 
 
-  * https://github.com/albar965/littlenavmap/tree/release/1.8 
-  * https://github.com/albar965/littlenavconnect/tree/release/1.8 
-  * https://github.com/albar965/atools/tree/release/2.8 
+  * https://github.com/albar965/littlenavmap/tree/release/2.0 
+  * https://github.com/albar965/littlenavconnect/tree/release/2.0 
+  * https://github.com/albar965/atools/tree/release/3.0 
 
 Click the green button on the top right and select `Download`.
 
