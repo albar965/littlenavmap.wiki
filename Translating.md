@@ -11,7 +11,7 @@ The manual is written in [Markdown](https://toolchain.gitbook.com/syntax/markdow
 - Be aware that the menu names in the text are not translated only, but are also the same as in the program.
 - Do not translate the anchors (e.g. `{#file-quit}`). They are used in the documents to link to each other and are also used from within LNM to jump to help topics. These should not be translated.
 
-There are two ways to access the manual sources:
+**There are two ways to access the manual sources:**
 
 ### Check out from GitHub
 
