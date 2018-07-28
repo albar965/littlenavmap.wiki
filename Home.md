@@ -15,6 +15,6 @@ All subject to change.
 ## Contributing
 
 * [Help wanted](https://github.com/albar965/littlenavmap/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) - a list of tickets showing where contributions are welcome
-* [Translating Little Navmap](https://github.com/albar965/littlenavmap/wiki/Translating)
+* [Translating Little Navmap or the Manual](https://github.com/albar965/littlenavmap/wiki/Translating)
 * [Creating Simple Themes](https://albar965.gitbooks.io/little-navmap-user-manual/content/en/CUSTOMIZE.html)
 * [How to create a pull request](https://github.com/albar965/littlenavmap/wiki/PullRequest)
