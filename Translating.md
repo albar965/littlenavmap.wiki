@@ -4,7 +4,7 @@
 
 The manual is written in [Markdown](https://toolchain.gitbook.com/syntax/markdown.html) on Gitbook which is a fairly easy formatting language saving a lot of time. From there all versions like online HTML, PDF or ePub are generated. 
 
-**You have to change the Markup sources of the manual since these are the base for all other formats like the website and the PDF.**
+**You have to change the Markup sources of the manual since these are the base for all other formats like the website and the PDF. Do not edit the PDF Files.**
 
 **Notes:**
 - Do not translate file names. The `README.md` and `SUMMARY.md` are needed by the GitBook system, for example. Changing the file names will also break the help links in the program.
