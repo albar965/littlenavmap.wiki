@@ -8,8 +8,9 @@ The manual is written in [Markdown](https://toolchain.gitbook.com/syntax/markdow
 
 **Notes:**
 - Do not translate file names. The `README.md` and `SUMMARY.md` are needed by the GitBook system, for example. Changing the file names will also break the help links in the program.
-- Be aware that the menu names in the text are not translated only, but are also the same as in the program.
+- Be aware that the menu, button and other names in the text are not translated only, but shall also the same as in the program.
 - Do not translate the anchors (e.g. `{#file-quit}`). They are used in the documents to link to each other and are also used from within LNM to jump to help topics. These should not be translated.
+- File encoding has to be UTF-8. You can use Notepad++ to change the encoding for example. The recommended editors ensure that UTF-8 is used.
 
 **There are two ways to access the manual sources:**
 
