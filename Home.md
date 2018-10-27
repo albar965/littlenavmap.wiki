@@ -12,6 +12,10 @@ This page is for contributors. Refer to the manual linked below if you are a use
 
 All subject to change.
 
+## Compiling Little Navmap
+
+* [Compiling Little Navmap](https://github.com/albar965/littlenavmap/wiki/Compiling)
+
 ## Contributing
 
 * [Help wanted](https://github.com/albar965/littlenavmap/issues?q=is%3Aopen+is%3Aissue+label%3A%22help+wanted%22) - a list of tickets showing where contributions are welcome
