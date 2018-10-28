@@ -11,10 +11,14 @@ The Marble installation process is terribly broken for Windows and even more for
 ```
 cmake -DCMAKE_BUILD_TYPE=Release -DSTATIC_BUILD=TRUE -DQTONLY=TRUE -DBUILD_MARBLE_EXAMPLES=NO -DBUILD_INHIBIT_SCREENSAVER_PLUGIN=NO -DBUILD_MARBLE_APPS=NO -DBUILD_MARBLE_EXAMPLES=NO -DBUILD_MARBLE_TESTS=NO -DBUILD_MARBLE_TOOLS=NO -DBUILD_TESTING=NO -DBUILD_WITH_DBUS=NO -DMARBLE_EMPTY_MAPTHEME=YES -DMOBILE=NO -DWITH_DESIGNER_PLUGIN=NO -DWITH_Phonon=NO -DWITH_Qt5Location=NO -DWITH_Qt5Positioning=NO -DWITH_Qt5SerialPort=NO -DWITH_ZLIB=NO -DWITH_libgps=NO -DWITH_libshp=NO -DWITH_libwlocate=NO -DCMAKE_INSTALL_PREFIX=~/Programme/Marble-release -DEXEC_INSTALL_PREFIX=~/Programme/Marble-release -DCMAKE_PREFIX_PATH=$HOME/Qt/5.9.3/gcc_64 ../marble/
 ```
+Then `make -j2` and `make install`.
+
 ## macOS
 ```
 cmake -DCMAKE_BUILD_TYPE=Release -DBUILD_MARBLE_EXAMPLES=NO -DBUILD_INHIBIT_SCREENSAVER_PLUGIN=NO -DBUILD_MARBLE_APPS=NO -DBUILD_MARBLE_EXAMPLES=NO -DBUILD_MARBLE_TESTS=NO -DBUILD_MARBLE_TOOLS=NO -DBUILD_TESTING=NO -DBUILD_WITH_DBUS=NO -DMARBLE_EMPTY_MAPTHEME=YES -DMOBILE=NO -DWITH_DESIGNER_PLUGIN=NO -DWITH_Phonon=NO -DWITH_Qt5Location=NO -DWITH_Qt5Positioning=NO -DWITH_Qt5SerialPort=NO -DWITH_ZLIB=NO -DWITH_libgps=NO -DWITH_libshp=NO -DWITH_libwlocate=NO -DCMAKE_PREFIX_PATH=$HOME/Qt/5.9.3/clang_64 -DCMAKE_INSTALL_PREFIX=~/Programme/Marble-release -DEXEC_INSTALL_PREFIX=~/Programme/Marble-release ../marble/
 ```
+Then `make -j2` and `make install`.
+
 ## Windows
 ```
 cd C:\Projekte\build-marble-release
@@ -23,6 +27,44 @@ cmake -Wno-dev -G "MinGW Makefiles" -DQTONLY=TRUE -DQT5BUILD=TRUE -DWITH_quazip=
 mingw32-make -j2
 mingw32-make install
 ```
+## Copy Files
+Examples according to paths above. Adjust as needed.
+
+### Windows
+
+Copy all header files (`*.h`) from `C:\Projekte\marble\src\lib\astro` and `C:\Projekte\marble\src\lib\marble` including all files the sub-directories to `C:\Projekte\Marble-release\include\astro` and `C:\Projekte\Marble-release\include\marble`.
+
+You have to flatten the directory hierarchy. Do not copy the sub-directory structure.
+
+Furthermore, copy
+`C:\Projekte\build-marble-release\src\lib\astro\astrolib_export.h` and `C:\Projekte\build-marble-release\src\lib\marble\marble_export.h` to `C:\Projekte\Marble-release\include\astro` and `C:\Projekte\Marble-release\include\marble` respectively.
+
+### macOS
+
+Use the shell script below to finalize the installation. Adjust paths and debug/release as needed.
+
+``` shell
+#!/bin/bash
+
+mkdir ~/Programme/Marble-debug/include
+mkdir ~/Programme/Marble-debug/include/astro
+mkdir ~/Programme/Marble-debug/include/marble
+mkdir ~/Programme/Marble-debug/lib
+mkdir ~/Programme/Marble-debug/lib/plugins
+
+for i in `find  ~/Projekte/marble/src/lib/astro -name *.h` ; do cp -av $i ~/Programme/Marble-debug/include/astro ;done
+
+for i in `find  ~/Projekte/build-marble-debug/src/lib/astro -name *.h` ; do cp -av $i ~/Programme/Marble-debug/include/astro ;done
+
+for i in `find  ~/Projekte/marble/src/lib/marble -name *.h` ; do cp -v $i ~/Programme/Marble-debug/include/marble ;done
+
+for i in `find  ~/Projekte/build-marble-debug/src/lib/marble -name *.h` ; do cp -av $i ~/Programme/Marble-debug/include/marble ;done
+
+for i in `find  ~/Projekte/build-marble-debug/src/plugins -name *.so` ; do cp -av $i ~/Programme/Marble-debug/lib/plugins/ ;done
+
+for i in `find  ~/Projekte/build-marble-debug/src/lib/marble -name *.dylib` ; do cp -av $i ~/Programme/Marble-debug/lib/ ;done
+```
+
 # Compile the `atools` Library
 
 Qt development packages of Core, Widgets, XML and SQL are needed with minimum version 5.6.
