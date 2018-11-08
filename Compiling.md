@@ -64,6 +64,14 @@ for i in `find  ~/Projekte/build-marble-debug/src/plugins -name *.so` ; do cp -a
 
 for i in `find  ~/Projekte/build-marble-debug/src/lib/marble -name *.dylib` ; do cp -av $i ~/Programme/Marble-debug/lib/ ;done
 ```
+# Common Steps
+
+- Get and install Qt Creator from [www.qt.io](http://www.qt.io).
+- Set a base directory for the builds in `Options` -> `Build & Run`: For example `C:\Projects`
+- Configure all projects to use shadow build for release or debug versions.
+- Use `../build-%{CurrentProject:Name}-%{CurrentBuild:Type}` for `Default build directory`
+     in the Qt Creator options dialog.
+- For atools use the build directory of e.g.: `C:\Projects\build-atools-release`
 
 # Compile the `atools` Library
 
@@ -76,13 +84,12 @@ You need a SDK/SimConnect installation on Windows. There is currently no define 
 
 ## Windows
 
-- Get and install Qt Creator from http://www.qt.io.
-- Import atools into the workspace.
+- Clone atools from GIT to `C:\Projects\atools`
+- Import atools into the Qt Creator workspace.
 - Configure the project and enable shadow build for release or debug versions.
--- Clone atools from GIT to e.g.: "C:\Projects\atools"
--- Use "../build-%{CurrentProject:Name}-%{CurrentBuild:Name}" for "Default build directory"
+-- Use `../build-%{CurrentProject:Name}-%{CurrentBuild:Name}` for `Default build directory`
      in the Qt Creator options dialog.
--- For atools use the build directory of e.g.: "C:\Projects\build-atools-release"
+-- For atools use the build directory of `C:\Projects\build-atools-release` or (`*-debug`).
 - Adapt the QT_BIN and GIT_BIN variables in "atools.pro".
 - Run qmake from Qt Creator
 - Build
