@@ -53,17 +53,16 @@ mkdir ~/Programme/Marble-debug/lib
 mkdir ~/Programme/Marble-debug/lib/plugins
 
 for i in `find  ~/Projekte/marble/src/lib/astro -name *.h` ; do cp -av $i ~/Programme/Marble-debug/include/astro ;done
-
 for i in `find  ~/Projekte/build-marble-debug/src/lib/astro -name *.h` ; do cp -av $i ~/Programme/Marble-debug/include/astro ;done
-
 for i in `find  ~/Projekte/marble/src/lib/marble -name *.h` ; do cp -v $i ~/Programme/Marble-debug/include/marble ;done
-
 for i in `find  ~/Projekte/build-marble-debug/src/lib/marble -name *.h` ; do cp -av $i ~/Programme/Marble-debug/include/marble ;done
-
 for i in `find  ~/Projekte/build-marble-debug/src/plugins -name *.so` ; do cp -av $i ~/Programme/Marble-debug/lib/plugins/ ;done
-
 for i in `find  ~/Projekte/build-marble-debug/src/lib/marble -name *.dylib` ; do cp -av $i ~/Programme/Marble-debug/lib/ ;done
 ```
+
+
+
+
 # Compile the `atools` Library
 
 Qt development packages of Core, Widgets, XML and SQL are needed with minimum version 5.6.
@@ -81,10 +80,9 @@ You need to install the FSX/P3D Simconnect libraries for the Windows build.
 
 - Import atools into the Qt Creator workspace.
 - Configure the project and enable shadow build for release or debug versions.
--- Clone atools from GIT to e.g.: `C:\Projects\atools`
--- Use `../build-%{CurrentProject:Name}-%{CurrentBuild:Type}` for `Default build directory`
-     in the Qt Creator options dialog.
--- For atools use the build directory of e.g.: `C:\Projects\build-atools-release`
+- Clone atools from GIT to e.g.: `C:\Projects\atools`
+- Use `../build-%{CurrentProject:Name}-%{CurrentBuild:Type}` for `Default build directory` in the Qt Creator options dialog.
+- For atools use the build directory of e.g.: `C:\Projects\build-atools-release`
 - Adapt the `QT_BIN`, `GIT_BIN`, `SIMCONNECT`, `INCLUDEPATH` and `LIBS` variables in `atools.pro`.
 - Set the build kit for atools and littlenavmap to MinGW 32bit.
 - Run qmake from Qt Creator
@@ -117,6 +115,11 @@ cd build-atools-debug
 qmake ../atools/atools.pro CONFIG+=debug
 make
 ```
+
+
+
+
+
 
 # Compile the `littlenavmap` Application
 
