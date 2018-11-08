@@ -64,91 +64,92 @@ for i in `find  ~/Projekte/build-marble-debug/src/plugins -name *.so` ; do cp -a
 
 for i in `find  ~/Projekte/build-marble-debug/src/lib/marble -name *.dylib` ; do cp -av $i ~/Programme/Marble-debug/lib/ ;done
 ```
-# Common Steps
-
-- Get and install Qt Creator from [www.qt.io](http://www.qt.io).
-- Set a base directory for the builds in `Options` -> `Build & Run`: For example `C:\Projects`
-- Configure all projects to use shadow build for release or debug versions.
-- Use `../build-%{CurrentProject:Name}-%{CurrentBuild:Type}` for `Default build directory`
-     in the Qt Creator options dialog.
-- For atools use the build directory of e.g.: `C:\Projects\build-atools-release`
-
 # Compile the `atools` Library
 
 Qt development packages of Core, Widgets, XML and SQL are needed with minimum version 5.6.
 GIT command line tools are required.
 
-You need a SDK/SimConnect installation on Windows. There is currently no define to exclude this. Also install the X-Plane SDK.
+You need to install the FSX/P3D Simconnect libraries for the Windows build.
 
+## Common
+
+- Get and install Qt Creator from http://www.qt.io.
+- Set a base directory for the builds in `Options` -> `Build & Run`: For example `C:\Projects`
 - Clone atools GIT repository (git clone https://github.com/albar965/atools.git)
 
 ## Windows
 
-- Clone atools from GIT to `C:\Projects\atools`
 - Import atools into the Qt Creator workspace.
 - Configure the project and enable shadow build for release or debug versions.
--- Use `../build-%{CurrentProject:Name}-%{CurrentBuild:Name}` for `Default build directory`
+-- Clone atools from GIT to e.g.: `C:\Projects\atools`
+-- Use `../build-%{CurrentProject:Name}-%{CurrentBuild:Type}` for `Default build directory`
      in the Qt Creator options dialog.
--- For atools use the build directory of `C:\Projects\build-atools-release` or (`*-debug`).
-- Adapt the QT_BIN and GIT_BIN variables in "atools.pro".
+-- For atools use the build directory of e.g.: `C:\Projects\build-atools-release`
+- Adapt the `QT_BIN`, `GIT_BIN`, `SIMCONNECT`, `INCLUDEPATH` and `LIBS` variables in `atools.pro`.
+- Set the build kit for atools and littlenavmap to MinGW 32bit.
 - Run qmake from Qt Creator
 - Build
 
 Do not use the default shadow build directory names, this will break project dependencies.
 
-The atools can be built using the mingw environment or MSVC >= 2013.
-If SimConnect is not installed add DEFINES+=SIMCONNECT_DUMMY to the qmake run
-SimConnect will and can only be used when compiling with MSVC.
+The atools can be built using the mingw environment only.
 
 ## Linux / macOS
 
 Install Qt development packages. Version at least 5.6.
 
-Create the build directories on the same level as the source directory "atools".
+Create the build directories on the same level as the source directory `atools`.
 
-To build the release version:
-- mkdir build-atools-release
-- cd build-atools-release
-- qmake ../atools/atools.pro CONFIG+=release
-- make
+### To build the release version:
 
-To build the debug version:
-- mkdir build-atools-debug
-- cd build-atools-debug
-- qmake ../atools/atools.pro CONFIG+=debug
-- make
+```
+mkdir build-atools-release
+cd build-atools-release
+qmake ../atools/atools.pro CONFIG+=release
+make
+```
+
+### To build the debug version:
+
+```
+mkdir build-atools-debug
+cd build-atools-debug
+qmake ../atools/atools.pro CONFIG+=debug
+make
+```
 
 # Compile the `littlenavmap` Application
 
+This depends on the `atools` library. Make sure you installed, configured and compiled all necessary
+tools as described in https://github.com/albar965/atools/blob/master/BUILD.txt.
+See the needed setup for Qt Creator there.
+
 Qt development packages of Core, Widgets, XML and SQL are needed with minimum version 5.6.
 GIT command line tools are required.
-The marble widget is needed (see https://techbase.kde.org/Marble#Compiling_Marble).
-Additionally my atools static library is needed.
+The marble widget is needed (see https://github.com/albar965/littlenavmap/wiki/Compiling#compile-marble).
 
 - Clone atools GIT repository (git clone https://github.com/albar965/atools.git)
 - Clone littlenavmap GIT repository (git clone https://github.com/albar965/littlenavmap.git) into the same
-  directory as atools
+  directory as atools.
 
 Get Marble from my repository which contains a few needed improvements:
+
 https://github.com/albar965/marble.git
-Build an install it according to the included instructions. Use branch lnm/1.1 for the builds.
+
+Build an install it according to the included instructions here
+https://github.com/albar965/littlenavmap/wiki/Compiling#compile-marble .
+Use branch `lnm/1.1` for the Marble build.
 
 ## Windows
 
-- Get "Win32 OpenSSL v1.0.1u" from https://slproweb.com/products/Win32OpenSSL.html
-  and install it.
-- Make sure SimConnect is installed.
-- Get and install Qt Creator from http://www.qt.io.
-- Use "../build-%{CurrentProject:Name}-%{CurrentBuild:Name}" for "Default build directory"
-     in the Qt Creator options dialog.
-- Import atools and littlenavmap into the workspace.
+- Get `Win32 OpenSSL v1.0.1u` from https://slproweb.com/products/Win32OpenSSL.html and install it.
 - Configure the projects and enable shadow build for release or debug versions.
--- Clone atools from GIT to e.g.: "C:\Projects\atools"
--- For atools use the build directory of e.g.: "C:\Projects\build-atools-release"
--- Clone littlenavmap from GIT to e.g.: "C:\Projects\littlenavmap"
--- For littlenavmap use the build directory of e.g.: "C:\Projects\build-littlenavmap-release"
-- Adapt the QT_BIN, GIT_BIN, SIMCONNECT and other variables in "littlenavmap.pro".
+- Clone littlenavmap from GIT to e.g.: `C:\Projects\littlenavmap`. Use the same base directory as for `atools`.
+- For littlenavmap use the build directory of e.g.: `C:\Projects\build-littlenavmap-release`
+- Adapt the `QT_BIN`, `GIT_BIN`, `SIMCONNECT` and other variables in `littlenavmap.pro`. You should use the
+  same values as for `atools`.
 - Set the build kit for atools and littlenavmap to MinGW 32bit.
+- Set a dependency to `atools` in `Project Settings` for littlenavmap.
 - Run qmake from Qt Creator for all projects
 - Build all projects from Qt Creator
 
@@ -160,7 +161,7 @@ Install Qt development packages. Version at least 5.6.
 
 Build atools according to instructions in BUILD.txt.
 
-Create all build directories on the same level as the source directories "atools" and "littlenavmap".
+Create all build directories on the same level as the source directories `atools` and `littlenavmap`.
 
 To build the release version:
 - mkdir build-littlenavmap-release
@@ -185,4 +186,3 @@ For releases check the release/MAJOR.MINOR branches to get the correct dependenc
 The atools branch is usually one MAJOR number ahead.
 
 So Little Navmap branch release/1.2 should work well with atools release/2.2 for example.
-
