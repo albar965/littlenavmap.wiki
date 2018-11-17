@@ -2,6 +2,8 @@
 
 _If you're in Rome do it like the Romans_.
 
+You can use the included [uncrustify.cfg](https://github.com/albar965/littlenavmap/blob/master/uncrustify.cfg) and [Uncrustify](http://uncrustify.sourceforge.net/) to format the code. Avoid formatting whole files since this can result in merge conflicts.
+
 ## General
 * Do not use [Hungarian Notation](https://en.wikipedia.org/wiki/Hungarian_notation). 
 * Do not prefix class variables with underscore `_`.
