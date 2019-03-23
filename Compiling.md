@@ -60,43 +60,62 @@ for i in `find  ~/Projekte/build-marble-debug/src/plugins -name *.so` ; do cp -a
 for i in `find  ~/Projekte/build-marble-debug/src/lib/marble -name *.dylib` ; do cp -av $i ~/Programme/Marble-debug/lib/ ;done
 ```
 
-
-
-
-# Compile the `atools` Library
+# Build Instructions for the atools library
 
 Qt development packages of Core, Widgets, XML and SQL are needed with minimum version 5.6.
-GIT command line tools are required.
+GIT command line tools are needed for revision detection but are not required to build.
 
-You need to install the FSX/P3D Simconnect libraries for the Windows build.
+FSX/P3D Simconnect libraries for the Windows build are optional and only needed for FSX/P3D support.
+The `atools.pro` file contains information how to enable the SimConnect build with the environment variable
+`ATOOLS_SIMCONNECT_PATH`.
 
 ## Common
 
-- Get and install Qt Creator from http://www.qt.io.
-- Set a base directory for the builds in `Options` -> `Build & Run`: For example `C:\Projects`
-- Clone atools GIT repository (git clone https://github.com/albar965/atools.git)
+- Get and install Qt from http://www.qt.io or from the direct download https://download.qt.io/archive/qt .
+  At least a version at or above 5.6 is needed. Linux users might use the Qt that comes with the distribution.
+- Set a base directory for the builds in Qt Creator `Options` -> `Build & Run` if you'd like to use the GUI.
+  For example `C:\Projects` or `$HOME/Projects`.
+- Clone the atools GIT repository (`git clone https://github.com/albar965/atools.git`)
+
+Look at the `atools.pro` file. There is a list of documented environment variables that can be set to customize the
+build, like the inclusion of SimConnect or paths to the projects. Most of these variables are optional and use
+a reasonable default value. Set these variables in the Qt Creator GUI or on the command line.
+
+There is no need to edit the `*.pro` files.
+
+## Default paths and Environment Variables
+
+The projects can be built with almost no configuration changes since all project files fall back to sensible
+default paths if the corresponding environment variables are not set. `APROJECTS` is the placeholder for the base directory.
+Avoid paths with spaces if possible.
+
+* `APROJECTS/atools`                           Sources.
+* `APROJECTS/build-atools-debug`               Debug build.
+* `APROJECTS/build-atools-release`             Release build.
+* `C:\Program Files (x86)\...\SimConnect SDK`  SimConnect on Windows only. Optional. `ATOOLS_SIMCONNECT_PATH`
 
 ## Windows
 
 - Import atools into the Qt Creator workspace.
 - Configure the project and enable shadow build for release or debug versions.
 - Clone atools from GIT to e.g.: `C:\Projects\atools`
-- Use `../build-%{CurrentProject:Name}-%{CurrentBuild:Type}` for `Default build directory` in the Qt Creator options dialog.
-- For atools use the build directory of e.g.: `C:\Projects\build-atools-release`
-- Adapt the `QT_BIN`, `GIT_BIN`, `SIMCONNECT`, `INCLUDEPATH` and `LIBS` variables in `atools.pro`.
-- Set the build kit for atools and littlenavmap to MinGW 32bit.
-- Run qmake from Qt Creator
-- Build
+- Use `../build-%{CurrentProject:Name}-%{CurrentBuild:Type}` for `Default build directory` in the
+  Qt Creator options dialog. Otherwise adapt environment variables for depending builds.
+- For atools use the default build directory of e.g.: `C:\Projects\build-atools-release`
+- Set the build kit for atools MinGW 32bit.
+- Run qmake from Qt Creator.
+- Build.
 
-Do not use the default shadow build directory names, this will break project dependencies.
-
-The atools can be built using the mingw environment only.
+The atools can be built using the MinGW environment only. MSVC will not work.
 
 ## Linux / macOS
 
 Install Qt development packages. Version at least 5.6.
 
-Create the build directories on the same level as the source directory `atools`.
+You can build the program on Linux or macOS similar to the Windows instructions above either using
+the Qt Creator GUI or the command line.
+
+SimConnect is not available on these platforms.
 
 ### To build the release version:
 
@@ -116,76 +135,266 @@ qmake ../atools/atools.pro CONFIG+=debug
 make
 ```
 
+# Build Instructions for Little Navconnect
 
+The atools static library is required. Clone atools (`git clone https://github.com/albar965/atools.git`)
+and follow the build instructions there. The instructions in this `BUILD.txt` file assume that atools was installed
+and compiled successfully and Qt Creator was configured accordingly.
 
+Clone the littlenavconnect GIT repository into the same directory as atools. You can use another
+directory but then you need to adapt the configuration by changing environment variables.
 
+Look at the `littlenavconnect.pro` file. There is a list of documented environment variables that
+can be set to customize the build, like the inclusion of SimConnect or paths to the projects. Most
+of these variables are optional and use a reasonable default value. Set these variables in the Qt
+Creator GUI or on the command line.
 
+There is no need to edit the `*.pro` files.
 
-# Compile the `littlenavmap` Application
+## Default paths and Environment Variables
 
-This depends on the `atools` library. Make sure you installed, configured and compiled all necessary
-tools as described in https://github.com/albar965/atools/blob/master/BUILD.txt.
-See the needed setup for Qt Creator there.
+The projects can be built with almost no configuration changes since all project files fall back to sensible
+default paths if the corresponding environment variables are not set. `APROJECTS` is the placeholder for the base directory in
+the examples below. Avoid paths with spaces if possible.
 
-Qt development packages of Core, Widgets, XML and SQL are needed with minimum version 5.6.
-GIT command line tools are required.
-The marble widget is needed (see https://github.com/albar965/littlenavmap/wiki/Compiling#compile-marble).
-
-- Clone atools GIT repository (git clone https://github.com/albar965/atools.git)
-- Clone littlenavmap GIT repository (git clone https://github.com/albar965/littlenavmap.git) into the same
-  directory as atools.
-
-Get Marble from my repository which contains a few needed improvements:
-
-https://github.com/albar965/marble.git
-
-Build an install it according to the included instructions here
-https://github.com/albar965/littlenavmap/wiki/Compiling#compile-marble .
-Use branch `lnm/1.1` for the Marble build.
+* `APROJECTS/atools/src`                      Sources. `ATOOLS_INC_PATH`
+* `APROJECTS/build-atools-debug`              atools debug build. `ATOOLS_LIB_PATH`
+* `APROJECTS/build-atools-release`            atools release build. `ATOOLS_LIB_PATH`
+* `APROJECTS/build-littlenavconnect-debug`    Little Navconnect debug build.
+* `APROJECTS/build-littlenavconnect-release`  Little Navconnect release build.
+* `APROJECTS/deploy`                          Target for `make deploy`. `DEPLOY_BASE`
+* `APROJECTS/littlenavconnect`                Sources.
+* `C:\Program Files (x86)\...\SimConnect SDK`  SimConnect on Windows only. Optional. `ATOOLS_SIMCONNECT_PATH`
 
 ## Windows
 
-- Get `Win32 OpenSSL v1.0.1u` from https://slproweb.com/products/Win32OpenSSL.html and install it.
-- Configure the projects and enable shadow build for release or debug versions.
-- Clone littlenavmap from GIT to e.g.: `C:\Projects\littlenavmap`. Use the same base directory as for `atools`.
-- For littlenavmap use the build directory of e.g.: `C:\Projects\build-littlenavmap-release`
-- Adapt the `QT_BIN`, `GIT_BIN`, `SIMCONNECT` and other variables in `littlenavmap.pro`. You should use the
-  same values as for `atools`.
-- Set the build kit for atools and littlenavmap to MinGW 32bit.
-- Set a dependency to `atools` in `Project Settings` for littlenavmap.
+- Get the latest `Win32 OpenSSL v1.0.1` from https://slproweb.com/products/Win32OpenSSL.html and install it.
+  Versions later than v1.0.1 will not work with Qt 5.6.
+- Install SimConnect if needed (optional). The FSX SP2 is the preferred version.
+- Clone littlenavconnect from GIT (`git clone https://github.com/albar965/littlenavconnect.git`)
+  to e.g.: `C:\Projects\littlenavconnect`
+- For littlenavconnect use the build directory of e.g.: `C:\Projects\build-littlenavconnect-release`. Otherwise
+  change the paths with envronment variables (see `littlenavconnect.pro` file).
+- Import littlenavconnect into the Qt Creator workspace (atools should be already there).
+- Configure the project and enable the shadow build for release or debug versions.
+- Set the environment variables `ATOOLS_SIMCONNECT_PATH` (optional if SimConnect needed) and/or
+  `OPENSSL_PATH` (required on Windows) in the Qt Creator GUI.
+- Set the build kit for atools and littlenavconnect to MinGW 32bit.
 - Run qmake from Qt Creator for all projects
 - Build all projects from Qt Creator
+- Create and run the target `deploy`. This will create a directory `DEPLOY_BASE\Little Navconnect` with the program.
 
-Do not use the default shadow build directory names, this will break project dependencies.
+The littlenavconnect project can be built using the MinGW environment only. MSVC will not work.
 
 ## Linux / macOS
 
 Install Qt development packages. Version at least 5.6.
 
-Build atools according to instructions in BUILD.txt.
+You can build the program on Linux or macOS similar to the Windows instructions above either using
+the Qt Creator GUI or the command line.
 
-Create all build directories on the same level as the source directories `atools` and `littlenavmap`.
+SimConnect is not available on these platforms.
+OpenSSL will be detected automatically by the build scripts.
 
-To build the release version:
-- mkdir build-littlenavmap-release
-- cd build-littlenavmap-release
-- qmake ../littlenavmap/littlenavmap.pro CONFIG+=release
-- make
+The following assumes that atools was already installed and built.
 
-To build the debug version:
-- mkdir build-littlenavmap-debug
-- cd build-littlenavmap-debug
-- qmake ../littlenavmap/littlenavmap.pro CONFIG+=debug
-- make
+### To build the littlenavconnect release version:
 
-## Branches / Project Dependencies
+```
+mkdir build-littlenavconnect-release
+cd build-littlenavconnect-release
+qmake ../littlenavconnect/littlenavconnect.pro CONFIG+=release
+make
+```
 
-Little Navmap has to be built using the mingw environment as Marble compiles only on the same.
+### To build the littlenavconnect debug version:
+
+```
+mkdir build-littlenavconnect-debug
+cd build-littlenavconnect-debug
+qmake ../littlenavconnect/littlenavconnect.pro CONFIG+=debug
+make
+```
+
+# Build Instructions for Little Navmap
+
+The atools static library is required. Clone atools (`git clone https://github.com/albar965/atools.git`)
+and follow the build instructions there. The instructions in this `BUILD.txt` assume that atools was installed
+and compiled successfully and Qt Creator was configured accordingly.
+
+Clone the littlenavmap GIT repository into the same directory as atools. You can use another
+directory but then you need to adapt the configuration by changing environment variables.
+
+Look at the `littlenavmap.pro` file. There is a list of documented environment variables that
+can be set to customize the build, like the inclusion of SimConnect or paths to the projects. Most
+of these variables are optional and use a reasonable default value. Set these variables in the Qt
+Creator GUI or on the command line.
+
+There is no need to edit the `*.pro` files.
+
+## Marble
+
+The Marble widget is needed to compile littlenavmap.
+
+Get Marble from my repository which contains a few required improvements:
+`git clone https://github.com/albar965/marble.git`
+
+Build and install it according to the included instructions here
+https://github.com/albar965/littlenavmap/wiki/Compiling#compile-marble .
+Use branch `lnm/1.1` for the Marble build.
+
+## Default paths and Environment Variables
+
+The project can be built with almost no configuration changes since all project files fall back to sensible
+default paths if the corresponding environment variables are not set. `APROJECTS` is the placeholder for the base directory in
+the examples below. Avoid paths with spaces if possible.
+
+* `APROJECTS/atools/src`                           Sources. `ATOOLS_INC_PATH`
+* `APROJECTS/build-atools-debug`                   Debug build. `ATOOLS_LIB_PATH`
+* `APROJECTS/build-atools-release`                 Release build. `ATOOLS_LIB_PATH`
+* `APROJECTS/build-littlenavmap-debug`             Debug build.
+* `APROJECTS/build-littlenavmap-release`           Release build.
+* `APROJECTS/Marble-debug/include` and `.../lib`   Debug built by `make install`. `MARBLE_INC_PATH` and `MARBLE_LIB_PATH`
+* `APROJECTS/Marble-release/include` and `.../lib` Release built by `make install`. `MARBLE_INC_PATH` and `MARBLE_LIB_PATH`
+* `APROJECTS/deploy`                               Target for `make deploy`. `DEPLOY_BASE`
+* `APROJECTS/little_navmap_db`                     Navigraph database copied from here for littlenavmap. Optional. `DATABASE_BASE`
+* `APROJECTS/little_navmap_help`                   Additional PDF help files copied from here for littlenavmap. Optional. `HELP_BASE`
+* `APROJECTS/littlenavmap`                         Little Navmap Sources.
+* `C:\Program Files (x86)\...\SimConnect SDK`      SimConnect on Windows only. Optional. `ATOOLS_SIMCONNECT_PATH`
+* `C:\OpenSSL-Win32`                               Default SSL installtion path. Required on Windows only. `OPENSSL_PATH`
+
+## Windows
+
+- Get the latest `Win32 OpenSSL v1.0.1` from https://slproweb.com/products/Win32OpenSSL.html and install it.
+  Versions later than v1.0.1 will not work with Qt 5.6.
+- Install SimConnect if needed (optional). The FSX SP2 is the preferred version.
+- Clone littlenavmap from GIT (`git clone https://github.com/albar965/littlenavmap.git`)
+  to e.g.: `C:\Projects\littlenavmap`
+- For littlenavmap use the build directory of e.g.: `C:\Projects\build-littlenavmap-release`. Otherwise
+  change the paths with envronment variables (see `littlenavmap.pro` file).
+- Import littlenavmap into the Qt Creator workspace (atools should be already there).
+- Configure the project and enable the shadow build for release or debug versions.
+- Set the environment variables `ATOOLS_SIMCONNECT_PATH` (optional if SimConnect needed) and/or
+  `OPENSSL_PATH` (required on Windows) in the Qt Creator GUI.
+- Set the build kit for atools and littlenavmap to MinGW 32bit.
+- Run qmake from Qt Creator for all projects
+- Build all projects from Qt Creator
+- Create and run the target `deploy`. This will create a directory `DEPLOY_BASE\Little Navmap` with the program.
+
+## Linux / macOS
+
+Install Qt development packages. Version at least 5.6.
+
+You can build the program on Linux or macOS similar to the Windows instructions above either using
+the Qt Creator GUI or the command line.
+
+SimConnect is not available on these platforms.
+OpenSSL will be detected automatically by the build scripts.
+
+The following assumes that atools and Marble was already installed and built.
+
+### To build the littlenavmap release version:
+
+```
+mkdir build-littlenavmap-release
+cd build-littlenavmap-release
+qmake ../littlenavmap/littlenavmap.pro CONFIG+=release
+make
+```
+
+### To build the littlenavmap debug version:
+
+```
+mkdir build-littlenavmap-debug
+cd build-littlenavmap-debug
+qmake ../littlenavmap/littlenavmap.pro CONFIG+=debug
+make
+```
+
+# Build Instructions for Little Xpconnect
+
+The atools static library is required. Clone atools (`git clone https://github.com/albar965/atools.git`)
+and follow the build instructions there. The instructions in this `BUILD.txt` assume that atools was installed
+and compiled successfully and Qt Creator was configured accordingly.
+
+Clone the littlexpconnect GIT repository into the same directory as atools. You can use another
+directory but then you need to adapt the configuration by changing environment variables.
+
+Look at the `littlexpconnect.pro` file. There is a list of documented environment variables that
+can be set to customize the build, like the inclusion of SimConnect or paths to the projects. Most
+of these variables are optional and use a reasonable default value. Set these variables in the Qt
+Creator GUI or on the command line.
+
+There is no need to edit the `*.pro` files.
+
+## Default paths and Environment Variables
+
+The projects can be built with almost no configuration since all project files fall back to default paths
+if the corresponding environment variables are not set. `APROJECTS` is the placeholder for the base directory.
+Avoid paths with spaces if possible.
+
+* `APROJECTS/atools/src`                     Sources. `ATOOLS_INC_PATH`
+* `APROJECTS/build-atools-debug`             Debug build. `ATOOLS_LIB_PATH`
+* `APROJECTS/build-atools-release`           Release build. `ATOOLS_LIB_PATH`
+* `APROJECTS/build-littlexpconnect-debug`    Little Xpconnect debug build.
+* `APROJECTS/build-littlexpconnect-release`  Little Xpconnect release build.
+* `APROJECTS/deploy`                         Target for `make deploy`. `DEPLOY_BASE`
+* `APROJECTS/littlexpconnect`                Little Xpconnect Sources.
+* `APROJECTS/X-Plane SDK`                    Required X-Plane SDK. `XPSDK_BASE`
+
+## Windows
+
+You need the MSYS2 64 Bit environment to build a 64 bit version of this plugin.
+The atools library has to be compiled with the same build kit.
+
+You can also build Little Xpconnect with the shared Qt but then you have to copy the required shared libraries manually.
+
+Install MSYS2, update and then install the additonal packages:
+`pacman -S mingw-w64-x86_64-toolchain mingw-w64-i686-qt mingw-w64-i686-qt5 mingw-w64-x86_64-qt mingw-w64-x86_64-qt5`
+
+- Get the latest `Win32 OpenSSL v1.0.1` from https://slproweb.com/products/Win32OpenSSL.html and install it.
+  Versions later than v1.0.1 will not work with Qt 5.6.
+- Install SimConnect if needed (optional). The FSX SP2 is the preferred version.
+- Clone littlexpconnect from GIT (`git clone https://github.com/albar965/littlexpconnect.git`)
+  to e.g.: `C:\Projects\littlexpconnect`
+- For littlexpconnect use the build directory of e.g.: `C:\Projects\build-littlexpconnect-release`. Otherwise
+  change the paths with envronment variables (see `littlexpconnect.pro` file).
+- Import littlexpconnect into the Qt Creator workspace (atools should be already there).
+- Set the build kit for atools and littlexpconnect to MSYS2 64.
+- Configure the project and enable the shadow build for release or debug versions.
+- Run qmake from Qt Creator for all projects
+- Build all projects from Qt Creator
+- Create and run the target `deploy`. This will create a directory `DEPLOY_BASE\Little Xpconnect` with the plugin.
+
+The littlexpconnect project can be built using the MinGW or MSYS2 environment only. MSVC will not work.
+
+## Linux / macOS
+
+Install Qt development packages. Version at least 5.6.
+
+You can build the program on Linux or macOS similar to the Windows instructions above either using
+the Qt Creator GUI or the command line.
+
+SimConnect is not available on these platforms.
+OpenSSL will be detected automatically by the build scripts.
+
+The following assumes that atools was already installed and built.
+
+### To build the littlexpconnect release version:
+
+```
+mkdir build-littlexpconnect-release
+cd build-littlexpconnect-release
+qmake ../littlexpconnect/littlexpconnect.pro CONFIG+=release
+make
+```
+
+# Branches / Project Dependencies
 
 Make sure to use the correct branches to avoid breaking dependencies.
 The branch master is the unstable development branch but all software should compile there.
 
 For releases check the release/MAJOR.MINOR branches to get the correct dependencies.
-The atools branch is usually one MAJOR number ahead.
+The atools branch is one MAJOR number ahead.
 
-So Little Navmap branch release/1.2 should work well with atools release/2.2 for example.
+So Little Navconnect branch `release/1.2` should work well with atools `release/2.2` for example.
