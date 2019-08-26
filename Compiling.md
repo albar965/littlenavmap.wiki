@@ -60,8 +60,15 @@ for i in `find  ~/Projekte/build-marble-debug/src/plugins -name *.so` ; do cp -a
 for i in `find  ~/Projekte/build-marble-debug/src/lib/marble -name *.dylib` ; do cp -av $i ~/Programme/Marble-debug/lib/ ;done
 ```
 
+---
 
+**Note:**
 
+**The information below is not up to date. Refer to the `*.pro` and `BUILD.txt` files for more information on environment variables used to configure the build process.**
+
+**The actual build process did not change.**
+
+---
 
 # Compile the `atools` Library
 
