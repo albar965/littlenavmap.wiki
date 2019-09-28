@@ -37,15 +37,11 @@ You can use [Git](https://git-scm.com) or [TortoiseGit](https://tortoisegit.org)
 
 There are more and you can also use a plain text editor.
 
-### Testing Locally
+### Testing the Manual Locally
 
 If you have Linux you can install the Gitbook tools to test the manual on your computer. I'd recommend to use a Ubuntu 18.04 LTS virtual machine.
 
 The link to the Gitbook toolchain installation is not available anymore since Gitbook got greedy and changed to a closed system.
-
-### Local Installation
-
-#### Requirements
 
 Installing GitBook is easy and straightforward. Your system just needs to meet these two requirements:
 
