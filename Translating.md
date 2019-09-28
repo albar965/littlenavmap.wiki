@@ -75,15 +75,15 @@ run it with `su` or `sudo` on Linux. It will not change anything in the system.
 
 #### Qt installation options for translators
 
-Note that the used Qt versions differs from the one shown in the picture. Currently 5.9.5 is used. Any 5.9 version should do.
+Note that the used Qt versions differs from the one shown in the picture. Currently 5.12.5 is used. Any 5.9 or 5.12 version should do.
 
 ![Qt installation options for translators](https://albar965.github.io/images/qt_installation_options.jpg)
 
 **Download links:**
 
-* Windows: [qt-unified-windows-x86-online.exe](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe)
-* Linux 64 bit: [qt-opensource-linux-x64-5.9.5.run](http://download.qt.io/archive/qt/5.9/5.9.5/qt-opensource-linux-x64-5.9.5.run)
-* macOS: [qt-opensource-mac-x64-5.9.5.dmg](https://download.qt.io/archive/qt/5.9/5.9.5/qt-opensource-mac-x64-5.9.5.dmg)
+* Windows: [qt-opensource-windows-x86-5.12.5.exe](https://download.qt.io/archive/qt/5.12/5.12.5/qt-opensource-windows-x86-5.12.5.exe)
+* Linux 64 bit: [qt-opensource-linux-x64-5.12.5.run](https://download.qt.io/archive/qt/5.12/5.12.5/qt-opensource-linux-x64-5.12.5.run)
+* macOS: [qt-opensource-mac-x64-5.12.5.dmg](https://download.qt.io/archive/qt/5.12/5.12.5/qt-opensource-mac-x64-5.12.5.dmg)
 
 Or, here for all versions: [Qt Archive](http://download.qt.io/archive/qt/)
 
@@ -92,14 +92,14 @@ The translation tools are unfortunately not available standalone.
 The Qt installation contains the translator tool _Qt Linguist_ and a few other command line tools. 
 Note that there is no need to create an account during installation. Skip this part.
 
-You can also download the _Little Navmap_ sources for the latest version. It is not needed but helps
+You can download the _Little Navmap_ sources for the latest version. It is not needed but helps
 translating by showing the windows and dialogs in _Qt Linguist_.
 
-Little Navmap Sources for the current/next release 2.0: 
+Little Navmap Sources for the current/next release 2.4: 
 
-  * https://github.com/albar965/littlenavmap/tree/release/2.0 
-  * https://github.com/albar965/littlenavconnect/tree/release/2.0 
-  * https://github.com/albar965/atools/tree/release/3.0 
+  * https://github.com/albar965/littlenavmap/tree/release/2.4 
+  * https://github.com/albar965/littlenavconnect/tree/release/2.4 
+  * https://github.com/albar965/atools/tree/release/3.4 
 
 Click the green button on the top right and select `Download`.
 
@@ -110,6 +110,9 @@ There are three projects which contain translatable texts:
 * `littlenavmap` The main program.
 * `littlenavconnect` The networking program.
 * `atools` A library that is used by the two above.
+
+Each project contains `.ts` source files e.g. `littlenavmap_XX.ts` for translatable texts which are the files to be edited.
+The files `littlenavmap_XX.qm` are compiled binary files which cannot be edited.
 
 #### Option 1: Translation Files sent by EMail
 
@@ -138,8 +141,8 @@ The `*.ts` are the files where the translations
 will be stored. These are simple text files and can be saved as a
 `*.qm` by Qt Linguist using the `File` -> `Release` function.
 
-Open the files with _Qt Linguist_ (`C:\Qt\5.9.1\mingw53_32\bin\linguist.exe`).
-On Linux the command line tools can be found in `$HOME/Qt/5.9.1/gcc_64/bin`
+Open the files with _Qt Linguist_ (`C:\Qt\5.12.5\mingw73_32\bin\linguist.exe`).
+On Linux the command line tools can be found in `$HOME/Qt/5.12.5/gcc_64/bin`
 
 [Qt Linguist manual for translators](http://doc.qt.io/qt-5/linguist-translators.html). 
 **Read this if you are not familiar with _Qt Linguist_.** The linguist uses a quite intelligent and time saving workflow. It is really build to translate thousands of phrases and has a lot of checks and validation logic in it.
