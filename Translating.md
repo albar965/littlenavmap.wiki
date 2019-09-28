@@ -29,14 +29,6 @@ Once done issue a pull request or send me the translated sources.
 
 You can use [Git](https://git-scm.com) or [TortoiseGit](https://tortoisegit.org) to fetch the sources.
 
-### Check out from GitBook
-
-You can either use the online editor in GitBook or you can use Git, checkout the sources and use one of the editors linked below. The Git, checkout and use editor solution is the preferred because the online editor makes it too easy to damage the code.
-
-Get an account at [GitBook](https://www.gitbook.com) and contact me so I can add you as a collaborator. Then clone the book source using Git. Make sure to checkout the correct branch. Alternatively, I can send you the source Markup files of the book.
-
-I do not recommend the GitBook offline or online editor since it is slow and buggy according to my experience. Better check the code out with [Git](https://git-scm.com) or [TortoiseGit](https://tortoisegit.org) and use one of the editors below.
-
 ### Markdown Editors
 
 [Haroopad](http://pad.haroopress.com/) - Windows, macOS and Linux\
@@ -47,7 +39,28 @@ There are more and you can also use a plain text editor.
 
 ### Testing Locally
 
-If you have Linux you can install the Gitbook tools to test the manual on your computer. See [Setup and Installation of GitBook](https://toolchain.gitbook.com/setup.html).
+If you have Linux you can install the Gitbook tools to test the manual on your computer. I'd recommend to use a Ubuntu 18.04 LTS virtual machine.
+
+The link to the Gitbook toolchain installation is not available anymore since Gitbook got greedy and changed to a closed system.
+
+### Local Installation
+
+#### Requirements
+
+Installing GitBook is easy and straightforward. Your system just needs to meet these two requirements:
+
+* NodeJS (v4.0.0 and above is recommended)
+* Windows, Linux, Unix, or Mac OS X
+
+#### Install with NPM
+
+The best way to install GitBook is via **NPM**. At the terminal prompt, simply run the following command to install GitBook:
+
+```
+$ npm install gitbook-cli -g
+```
+
+`gitbook-cli` is an utility to install and use multiple versions of GitBook on the same system. It will automatically install the required version of GitBook to build a book.
 
 ******
 
