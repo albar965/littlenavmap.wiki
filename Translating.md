@@ -79,8 +79,9 @@ Note that the used Qt versions differs from the one shown in the picture. Curren
 
 **Note that the development environment is free for open source software as _Little Navmap_ and its contributors. You do not have to register or leave your email address.**
 
-![Qt installation options for translators 2](https://albar965.github.io/images/qt_installation_options2.jpg)
+![Qt installation start](https://albar965.github.io/images/qt_installation_options2.jpg)
 
+**Tools and software to install. Minimal installation options.**
 
 ![Qt installation options for translators](https://albar965.github.io/images/qt_installation_options.jpg)
 
