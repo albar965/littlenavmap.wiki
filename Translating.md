@@ -2,6 +2,16 @@
 
 ## Translating the Manual
 
+***
+
+**Important Note:**
+
+**Since Gitbook turned to useless with their update to version 2 and since the Gitbook legacy tools are not supported anymore:**
+
+**Development of the manual has moved to [Sphinx](https://www.sphinx-doc.org/) and restructuredText. See [README-Sphinx.rst](https://github.com/albar965/littlenavmap-manual/blob/master/README-Sphinx.rst) for more information about this change.**
+
+***
+
 The manual is written in [Markdown](https://toolchain.gitbook.com/syntax/markdown.html) on Gitbook which is a fairly easy formatting language saving a lot of time. From there all versions like online HTML, PDF or ePub are generated. 
 
 **You have to change the Markup sources of the manual since these are the base for all other formats like the website and the PDF. Do not edit the PDF Files.**
@@ -11,6 +21,7 @@ The manual is written in [Markdown](https://toolchain.gitbook.com/syntax/markdow
 - Be aware that the menu, button and other names in the text are not translated only, but shall also the same as in the program.
 - Do not translate the anchors (e.g. `{#file-quit}`). They are used in the documents to link to each other and are also used from within LNM to jump to help topics. These should not be translated.
 - File encoding has to be UTF-8. You can use Notepad++ to change the encoding for example. The recommended editors ensure that UTF-8 is used.
+- Do not simply run the text through translator programs. This will result in low quality. 
 
 **There are two ways to access the manual sources:**
 
