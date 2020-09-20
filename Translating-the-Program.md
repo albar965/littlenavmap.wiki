@@ -16,19 +16,21 @@ run it with `su` or `sudo` on Linux. It will not change anything in the system.
 
 Note that the used Qt versions differs from the one shown in the picture. Currently 5.12.5 is used. Any 5.9 or 5.12 version should do.
 
-**Note that the development environment is free for open source software as _Little Navmap_ and its contributors. You do not have to register or leave your email address.**
-
-![Qt installation start](https://albar965.github.io/images/qt_installation_options2.jpg)
+**Note that the development environment is free for open source software as _Little Navmap_ and its contributors. You do not have to pay at all. You might need to create an account if using the online installer. See links below.**
 
 **Tools and software to install. Minimal installation options.**
 
 ![Qt installation options for translators](https://albar965.github.io/images/qt_installation_options.jpg)
 
-**Download links:**
+**Download links for offline installer:**
+* Windows: [qt-opensource-windows-x86-5.12.9.exe](https://download.qt.io/archive/qt/5.12/5.12.9/qt-opensource-windows-x86-5.12.9.exe)
+* macOS: [qt-opensource-mac-x64-5.12.9.dmg](https://download.qt.io/archive/qt/5.12/5.12.9/qt-opensource-mac-x64-5.12.9.dmg)
+* Linux 64 bit: [qt-opensource-linux-x64-5.12.9.run](https://download.qt.io/archive/qt/5.12/5.12.9/qt-opensource-linux-x64-5.12.9.run)
 
-* Windows: [qt-opensource-windows-x86-5.12.5.exe](https://download.qt.io/archive/qt/5.12/5.12.5/qt-opensource-windows-x86-5.12.5.exe)
-* Linux 64 bit: [qt-opensource-linux-x64-5.12.5.run](https://download.qt.io/archive/qt/5.12/5.12.5/qt-opensource-linux-x64-5.12.5.run)
-* macOS: [qt-opensource-mac-x64-5.12.5.dmg](https://download.qt.io/archive/qt/5.12/5.12.5/qt-opensource-mac-x64-5.12.5.dmg)
+**Download links for online installer:**
+* Windows: [qt-unified-windows-x86-3.2.3-online.exe](https://download.qt.io/archive/online_installers/3.2/qt-unified-windows-x86-3.2.3-online.exe)
+* macOS: [qt-unified-mac-x64-3.2.3-online.dmg](https://download.qt.io/archive/online_installers/3.2/qt-unified-mac-x64-3.2.3-online.dmg)
+* Linux 64 bit: [qt-unified-linux-x64-3.2.3-online.run](https://download.qt.io/archive/online_installers/3.2/qt-unified-linux-x64-3.2.3-online.run)
 
 Or, here for all versions: [Qt Archive](http://download.qt.io/archive/qt/)
 
@@ -40,11 +42,11 @@ Note that there is no need to create an account during installation. Skip this p
 You can download the _Little Navmap_ sources for the latest version. It is not needed but helps
 translating by showing the windows and dialogs in _Qt Linguist_.
 
-Little Navmap Sources for the current/next release 2.4: 
+Little Navmap Sources for the current/next release 2.6: 
 
-  * https://github.com/albar965/littlenavmap/tree/release/2.4 
-  * https://github.com/albar965/littlenavconnect/tree/release/2.4 
-  * https://github.com/albar965/atools/tree/release/3.4 
+  * https://github.com/albar965/littlenavmap/tree/release/2.6 
+  * https://github.com/albar965/littlenavconnect/tree/release/2.6
+  * https://github.com/albar965/atools/tree/release/3.6
 
 Click the green button on the top right and select `Download`.
 
@@ -83,11 +85,11 @@ Read this if you'd like to get and update the translation files yourself:\
 [Release Manager](https://doc.qt.io/qt-5/linguist-manager.html)
 
 The `*.ts` are the files where the translations
-will be stored. These are simple text files and can be saved as a
+will be stored. These are text files and can be saved as a
 `*.qm` by Qt Linguist using the `File` -> `Release` function.
 
-Open the files with _Qt Linguist_ (`C:\Qt\5.12.5\mingw73_32\bin\linguist.exe`).
-On Linux the command line tools can be found in `$HOME/Qt/5.12.5/gcc_64/bin`
+Open the files with _Qt Linguist_ (`C:\Qt\5.12.9\mingw73_32\bin\linguist.exe`).
+On Linux the command line tools can be found in `$HOME/Qt/5.12.9/gcc_64/bin`
 
 [Qt Linguist manual for translators](http://doc.qt.io/qt-5/linguist-translators.html). 
 **Read this if you are not familiar with _Qt Linguist_.** The linguist uses a quite intelligent and time saving workflow. It is really build to translate thousands of phrases and has a lot of checks and validation logic in it.
@@ -136,15 +138,19 @@ Each button or menu text should have an accelerator or a mnemonic indicated by a
 When you find an `&` you can assign it as it fits best into your language. It is nice if the letters are unique in a menu but not required.
 
 `%1`, `%2`, etc. are placeholders for other information like VOR types, numbers etc. You can change the order of these symbols according to the language.
-Do not translate placeholders like `%dist%` or similar since i use these to add units like _nm_ or _meters_ into the text.
+Do not translate placeholders like `%dist%`, %alt%` or similar since i use these to add units like _nm_ or _meters_ into the text.
 
 You will also find carriage returns in text which are shown as `¶` and have to be kept. Also there is HTML text where you translate only the phases inside the HTML.
+
+If there is a space at the start or end of the text keep the space.
+
+You will find very short text snippets like `, `. Keep these as they are. Most languages do not need to translate these.
 
 ## About Translating Texts
 
 Do not try to be creative or funny. Check other applications or web pages in your language to find common aviation or domain specific translations. 
 
-Check common and widely used applications like MS Word, LibreOffice or a web browser to find the meaning of terms like "Save as" in your language. Do not try to invent new phrases but keep it consistent.
+Check common and widely used applications like MS Word, LibreOffice or a web browser to find the translation of terms like "Save as" in your language. Do not try to invent new phrases but keep it consistent.
 
 ## Creating a Translation Package
 
