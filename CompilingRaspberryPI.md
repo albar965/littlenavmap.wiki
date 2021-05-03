@@ -1,6 +1,6 @@
 # Compiling Little Navmap for a Raspberry PI
 
-**Thanks to [Sten](https://www.avsim.com/profile/127585-smkr/) for working this out!**
+**Thanks to [Sten Kristensen](https://www.avsim.com/profile/127585-smkr/) for working this out!**
 
 [Related Avsim thread](https://www.avsim.com/forums/topic/599199-lmn-on-raspberry-pi-4/).
 
