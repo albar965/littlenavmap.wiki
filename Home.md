@@ -15,6 +15,7 @@ All subject to change.
 ## Compiling Little Navmap
 
 * [Compiling Little Navmap](https://github.com/albar965/littlenavmap/wiki/Compiling)
+* [Compiling Little Navmap for a Raspberry PI](https://github.com/albar965/littlenavmap/wiki/CompilingRaspberryPI)
 * [Coding Style](https://github.com/albar965/littlenavmap/wiki/CodingStyle)
 
 ## Contributing
