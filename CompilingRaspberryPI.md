@@ -2,11 +2,11 @@
 
 **Thanks to [Sten Kristensen](https://www.avsim.com/profile/127585-smkr/) for working this out!**
 
-[Related Avsim thread](https://www.avsim.com/forums/topic/599199-lmn-on-raspberry-pi-4/).
+[Related Avsim thread](https://www.avsim.com/forums/topic/600078-lnm-on-raspberry-pi-4-how-to-compile/).
 
 new raspbian buster 64bit 64GB sd-card (I used an Raspberry Pi 4 Model B 8Gb ram to compile)
 
-```
+``` bash
 sudo apt update
 sudo apt full-upgrade
 sudo  nano /etc/apt/sources.list # ->uncomment the last 3 lines
@@ -24,7 +24,7 @@ sudo apt-get install libqt5*
 
 edit( with Your default editor) `.bashrc` and insert `export APROJECTS=/home/pi/projects` at the bottom.
 
-```
+``` bash
 sudo reboot
 cd $APROJECTS
 
@@ -35,7 +35,7 @@ qmake ../atools/atools.pro CONFIG+=release
 make -j4
 ```
 
-```
+``` bash
 cd $APROJECTS
 
 git clone --single-branch --branch lnm/1.1 https://github.com/albar965/marble.git
@@ -46,7 +46,7 @@ make -j4
 make install
 ```
 
-```
+``` bash
 cd $APROJECTS
 
 git clone --single-branch --branch release/2.6 https://github.com/albar965/littlenavmap.git 
