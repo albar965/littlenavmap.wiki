@@ -9,6 +9,7 @@ new raspbian buster 64bit 64GB sd-card (I used an Raspberry Pi 4 Model B 8Gb ram
 ```
 sudo apt update
 sudo apt full-upgrade
+sudo  nano /etc/apt/sources.list # ->uncomment the last 3 lines
 sudo apt install patchelf
 sudo apt-get install build-essential
 sudo apt-get install cmake
