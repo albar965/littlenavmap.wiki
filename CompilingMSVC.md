@@ -1,6 +1,6 @@
 # Compiling Little Navmap using MS Visual Studio 2017
 
-Thanks to [KOKAProduktion](https://github.com/KOKAProduktion) for the instructions.
+**Thanks to [KOKAProduktion](https://github.com/KOKAProduktion) for the instructions.**
 
 Host: `Win10 64-bit, x64`, `Visual Studio 2017`
 
