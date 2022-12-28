@@ -18,9 +18,13 @@ Note that the used Qt versions differs from the one shown in the picture. Curren
 
 **Note that the development environment is free for open source software as _Little Navmap_ and its contributors. You do not have to pay at all. You might need to create an account if using the online installer. See links below.**
 
-**Tools and software to install. Minimal installation options.**
+**Login and/or create a free account.**
 
-![Qt installation options for translators](https://albar965.github.io/images/qt_installation_options.jpg)
+![image](https://user-images.githubusercontent.com/15254956/209843713-f040b4a4-2c29-4512-b05f-afadefb90c74.png)
+
+**Tools and software to install. Minimal installation options for Windows.**
+
+![image](https://user-images.githubusercontent.com/15254956/209844512-6df7b7d1-d661-4f8e-92f5-b9996f95ea32.png)
 
 **Download link for online installer:**
 [Qt Downloads - Online Installers](https://download.qt.io/archive/online_installers/)
