@@ -14,7 +14,7 @@ run it with `su` or `sudo` on Linux. It will not change anything in the system.
 
 #### Qt installation options for translators
 
-Note that the used Qt versions differs from the one shown in the picture. Currently 5.12.5 is used. Any 5.9 or 5.12 version should do.
+Note that the used Qt versions differs from the one shown in the picture. Currently 5.15.2 is used. Any 5.12 version should do. Do not use Qt 6.
 
 **Note that the development environment is free for open source software as _Little Navmap_ and its contributors. You do not have to pay at all. You might need to create an account if using the online installer. See links below.**
 
