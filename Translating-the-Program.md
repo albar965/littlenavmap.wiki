@@ -22,19 +22,10 @@ Note that the used Qt versions differs from the one shown in the picture. Curren
 
 ![Qt installation options for translators](https://albar965.github.io/images/qt_installation_options.jpg)
 
-**Download links for offline installer:**
-* Windows: [qt-opensource-windows-x86-5.12.9.exe](https://download.qt.io/archive/qt/5.12/5.12.9/qt-opensource-windows-x86-5.12.9.exe)
-* macOS: [qt-opensource-mac-x64-5.12.9.dmg](https://download.qt.io/archive/qt/5.12/5.12.9/qt-opensource-mac-x64-5.12.9.dmg)
-* Linux 64 bit: [qt-opensource-linux-x64-5.12.9.run](https://download.qt.io/archive/qt/5.12/5.12.9/qt-opensource-linux-x64-5.12.9.run)
+**Download link for online installer:**
+[Qt Downloads - Online Installers](https://download.qt.io/archive/online_installers/)
 
-**Download links for online installer:**
-* Windows: [qt-unified-windows-x86-3.2.3-online.exe](https://download.qt.io/archive/online_installers/3.2/qt-unified-windows-x86-3.2.3-online.exe)
-* macOS: [qt-unified-mac-x64-3.2.3-online.dmg](https://download.qt.io/archive/online_installers/3.2/qt-unified-mac-x64-3.2.3-online.dmg)
-* Linux 64 bit: [qt-unified-linux-x64-3.2.3-online.run](https://download.qt.io/archive/online_installers/3.2/qt-unified-linux-x64-3.2.3-online.run)
-
-Or, here for all versions: [Qt Archive](http://download.qt.io/archive/qt/)
-
-The translation tools are unfortunately not available standalone.
+The translation tools are unfortunately not available standalone. You have to install the whole development package.
 
 The Qt installation contains the translator tool _Qt Linguist_ and a few other command line tools. 
 Note that there is no need to create an account during installation. Skip this part.
@@ -42,11 +33,11 @@ Note that there is no need to create an account during installation. Skip this p
 You can download the _Little Navmap_ sources for the latest version. It is not needed but helps
 translating by showing the windows and dialogs in _Qt Linguist_.
 
-Little Navmap Sources for the current/next release 2.6: 
+Little Navmap Sources for the current/next release 2.8: 
 
-  * https://github.com/albar965/littlenavmap/tree/release/2.6 
-  * https://github.com/albar965/littlenavconnect/tree/release/2.6
-  * https://github.com/albar965/atools/tree/release/3.6
+  * https://github.com/albar965/littlenavmap/tree/release/2.8 
+  * https://github.com/albar965/littlenavconnect/tree/release/2.8
+  * https://github.com/albar965/atools/tree/release/3.8
 
 Click the green button on the top right and select `Download`.
 
@@ -88,8 +79,8 @@ The `*.ts` are the files where the translations
 will be stored. These are text files and can be saved as a
 `*.qm` by Qt Linguist using the `File` -> `Release` function.
 
-Open the files with _Qt Linguist_ (`C:\Qt\5.12.9\mingw73_32\bin\linguist.exe`).
-On Linux the command line tools can be found in `$HOME/Qt/5.12.9/gcc_64/bin`
+Open the files with _Qt Linguist_ (`C:\Qt\5.15.2\mingw73_32\bin\linguist.exe` or a similar path).
+On Linux the command line tools can be found in `$HOME/Qt/5.15.2/gcc_64/bin`
 
 [Qt Linguist manual for translators](http://doc.qt.io/qt-5/linguist-translators.html). 
 **Read this if you are not familiar with _Qt Linguist_.** The linguist uses a quite intelligent and time saving workflow. It is really build to translate thousands of phrases and has a lot of checks and validation logic in it.
@@ -137,20 +128,20 @@ I run the `lupdate` tool on the translation files and send you the updates which
 Each button or menu text should have an accelerator or a mnemonic indicated by a `&` in the text. These are the underlined characters in the GUI. In Windows you have to press Alt to see them. They allows to access function with the keyboard. I.e. `Alt+F` goes opens the file menu. Then press `o` to open a flight plan.
 When you find an `&` you can assign it as it fits best into your language. It is nice if the letters are unique in a menu but not required.
 
-`%1`, `%2`, etc. are placeholders for other information like VOR types, numbers etc. You can change the order of these symbols according to the language.
-Do not translate placeholders like `%dist%`, %alt%` or similar since i use these to add units like _nm_ or _meters_ into the text.
+`%1`, `%2`, etc. are placeholders for other information like VOR types, numbers etc. You can change the order of these symbols according to your language.
+Do not translate placeholders like `%dist%`, %alt%` or similar since i use these to add units like _NM_ or _Meters_ into the text.
 
 You will also find carriage returns in text which are shown as `¶` and have to be kept. Also there is HTML text where you translate only the phases inside the HTML.
 
-If there is a space at the start or end of the text keep the space.
+If there is a space at the start or end of the text keep the space according to the source.
 
 You will find very short text snippets like `, `. Keep these as they are. Most languages do not need to translate these.
 
 ## About Translating Texts
 
-Do not try to be creative or funny. Check other applications or web pages in your language to find common aviation or domain specific translations. 
+Do not try to be creative or funny. Check other applications or web pages in your language to find common aviation or domain specific translations. Using texts from automatic translators like [DeepL](https://www.deepl.com/translator) always need review.
 
-Check common and widely used applications like MS Word, LibreOffice or a web browser to find the translation of terms like "Save as" in your language. Do not try to invent new phrases but keep it consistent.
+Check common and widely used applications like MS Word, LibreOffice or a web browser to find the translation of terms like "Save as" in your language. Do not try to invent new phrases but keep words consistent.
 
 ## Creating a Translation Package
 
