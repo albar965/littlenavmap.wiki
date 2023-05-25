@@ -1,3 +1,7 @@
+**Note that this page is not up-to-date an work in progress.**
+
+----
+
 # Compile Marble
 
 Clone Marble using the `lnm/1.1` branch from my repository clone here: [https://github.com/albar965/marble/tree/lnm/1.1](github.com/albar965/marble/tree/lnm/1.1)
