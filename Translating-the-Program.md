@@ -3,18 +3,17 @@
 
 ### Tools Installation
 
-You have to install the whole Qt development environment 
-since the translator tools are not available standalone.
+You have to install the Qt development environment since the translator tools are not available standalone.
+But there is no need to compile the application.
 
-Note that you do not have to buy Qt. Neither did I and that is
-perfectly OK if you develop open source software according to their license.
+**Note that you do not have to buy Qt.**
 
-The installer is harmless and puts everything into `$HOME/Qt` or `C:\Qt`. No need to
+The installer and puts everything into `$HOME/Qt` or `C:\Qt`. No need to
 run it with `su` or `sudo` on Linux. It will not change anything in the system.
 
 #### Qt installation options for translators
 
-Note that the used Qt versions differs from the one shown in the picture. Currently 5.15.2 is used. Any 5.12 version should do. Do not use Qt 6.
+Note that the used Qt versions differs from the one shown in the picture. Currently 5.15.2 is used. Any 5.15 version should do. Do not use Qt 6.
 
 **Note that the development environment is free for open source software as _Little Navmap_ and its contributors. You do not have to pay at all. You might need to create an account if using the online installer. See links below.**
 
@@ -37,11 +36,11 @@ Note that there is no need to create an account during installation. Skip this p
 You can download the _Little Navmap_ sources for the latest version. It is not needed but helps
 translating by showing the windows and dialogs in _Qt Linguist_.
 
-Little Navmap Sources for the current/next release 2.8: 
+Little Navmap Sources for the current/next release 3.0: 
 
-  * https://github.com/albar965/littlenavmap/tree/release/2.8 
-  * https://github.com/albar965/littlenavconnect/tree/release/2.8
-  * https://github.com/albar965/atools/tree/release/3.8
+  * https://github.com/albar965/littlenavmap/tree/release/3.0 
+  * https://github.com/albar965/littlenavconnect/tree/release/3.0
+  * https://github.com/albar965/atools/tree/release/4.0
 
 Click the green button on the top right and select `Download`.
 
@@ -129,7 +128,7 @@ I run the `lupdate` tool on the translation files and send you the updates which
 
 ## About Phrases and Text
 
-Each button or menu text should have an accelerator or a mnemonic indicated by a `&` in the text. These are the underlined characters in the GUI. In Windows you have to press Alt to see them. They allows to access function with the keyboard. I.e. `Alt+F` goes opens the file menu. Then press `o` to open a flight plan.
+Each button or menu text should have an accelerator or a mnemonic indicated by a `&` in the text. These are the underlined characters in the GUI. In Windows you have to press Alt to see them. They allow to access functions with the keyboard. I.e. `Alt+F` goes opens the file menu. Then press `o` to open a flight plan.
 When you find an `&` you can assign it as it fits best into your language. It is nice if the letters are unique in a menu but not required.
 
 `%1`, `%2`, etc. are placeholders for other information like VOR types, numbers etc. You can change the order of these symbols according to your language.
@@ -141,9 +140,22 @@ If there is a space at the start or end of the text keep the space according to 
 
 You will find very short text snippets like `, `. Keep these as they are. Most languages do not need to translate these.
 
+**It is important that placeholders like `%1` are kept in the text. The order is not important.**
+
+**Phrases referring to menu items or buttons in the program are typically enclosed in double quotes `"`. Keep the references
+in sync with the actual buttons or menu items.**
+
 ## About Translating Texts
 
-Do not try to be creative or funny. Check other applications or web pages in your language to find common aviation or domain specific translations. Using texts from automatic translators like [DeepL](https://www.deepl.com/translator) always need review.
+Do not try to be creative or funny. Check other applications or web pages in your language to find common aviation or domain specific translations. 
+
+**Using texts from automatic translators always need to be reviewed. Never take a text as is.**
+
+**Online translation programs:**
+
+- [DeepL](https://www.deepl.com/translator)
+- [LibreTranslate](https://libretranslate.com)
+- [LanguageTool](https://languagetool.org/)
 
 Check common and widely used applications like MS Word, LibreOffice or a web browser to find the translation of terms like "Save as" in your language. Do not try to invent new phrases but keep words consistent.
 
