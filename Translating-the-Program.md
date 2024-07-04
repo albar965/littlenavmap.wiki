@@ -1,6 +1,9 @@
 **First of all: Thank your for your interest in contributing to _Little Navmap_!**
 ## Translating the Program
 
+**Keep in mind that the number of texts in such a program like _Little Navmap_ is huge and won't be translated in a few days or a week.
+Also be sure to have a good knowledge of your native language as well as English. The translation tools listed below can help but you have to be able to review the results. You also need to have sufficient knowledge of aviation terms, whether from being a real pilot or a long-time simulator pilot.**
+
 ### Tools Installation
 
 You have to install the Qt development environment since the translator tools are not available standalone.
