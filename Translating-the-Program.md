@@ -1,4 +1,5 @@
 **First of all: Thank your for your interest in contributing to _Little Navmap_!**
+
 ## Translating the Program
 
 **Keep in mind that the number of texts in such a program like _Little Navmap_ is huge and won't be translated in a few days or a week.
@@ -6,37 +7,12 @@ Also be sure to have a good knowledge of your native language as well as English
 
 ### Tools Installation
 
-You have to install the Qt development environment since the translator tools are not available standalone.
-But there is no need to compile the application.
+You can download a packed version of the _Qt Linguist_ and _lrelease_ programs here: [Little Navmap Downloads - Translations](https://www.littlenavmap.org/downloads/Translations/) to avoid the bloat of a full installation. These save you from the confusing official download section of Qt which requires to create an account and also tries to trick you into a commercial version using dark patterns.
 
-**Note that you do not have to buy Qt.**
+The fairly hidden Open Source download is [Download Qt for open source use](https://www.qt.io/download-qt-installer-oss) and
+the installation instructions are [Get and Install Qt with Qt Online Installer](https://doc.qt.io/qt-5/qt-online-installation.html).
 
-The installer and puts everything into `$HOME/Qt` or `C:\Qt`. No need to
-run it with `su` or `sudo` on Linux. It will not change anything in the system.
-
-#### Qt installation options for translators
-
-Note that the used Qt versions differs from the one shown in the picture. Currently 5.15.2 is used. Any 5.15 version should do. Do not use Qt 6.
-
-**Note that the development environment is free for open source software as _Little Navmap_ and its contributors. You do not have to pay at all. You might need to create an account if using the online installer. See links below.**
-
-**Login and/or create a free account.**
-
-![image](https://user-images.githubusercontent.com/15254956/209843713-f040b4a4-2c29-4512-b05f-afadefb90c74.png)
-
-**Tools and software to install. Minimal installation options for Windows.**
-
-![image](https://user-images.githubusercontent.com/15254956/209844512-6df7b7d1-d661-4f8e-92f5-b9996f95ea32.png)
-
-**Download link for online installer:**
-[Qt Downloads - Online Installers](https://download.qt.io/archive/online_installers/)
-
-The translation tools are unfortunately not available standalone. You have to install the whole development package.
-
-The Qt installation contains the translator tool _Qt Linguist_ and a few other command line tools. 
-Note that there is no need to create an account during installation. Skip this part.
-
-You can download the _Little Navmap_ sources for the latest version. It is not needed but helps
+You can download the _Little Navmap_ sources for the latest version from GitHub. It is not needed but helps
 translating by showing the windows and dialogs in _Qt Linguist_.
 
 Little Navmap Sources for the current/next release 3.0: 
@@ -85,7 +61,7 @@ The `*.ts` are the files where the translations
 will be stored. These are text files and can be saved as a
 `*.qm` by Qt Linguist using the `File` -> `Release` function.
 
-Open the files with _Qt Linguist_ (`C:\Qt\5.15.2\mingw73_32\bin\linguist.exe` or a similar path).
+Extract the downloaded Zip archives and open _Qt Linguist_ (`...\QtLinguist-win64-5.15.2\linguist.exe` or `.../QtLinguist-macOS-5.15.2/bin/Linguist.app`).
 On Linux the command line tools can be found in `$HOME/Qt/5.15.2/gcc_64/bin`
 
 [Qt Linguist manual for translators](http://doc.qt.io/qt-5/linguist-translators.html). 
@@ -95,10 +71,6 @@ Once done I can add it to the next release or
 build a download package from it which I can put on my webpage and you can also put it on yours.
 
 Users can just add the package to the program directory and the program will show up in their language.
-
-If you check out my sources you can load the project into _Qt Creator_.
-The linguist then even shows the dialogs and windows graphically. No
-compiling needed and much easier to orientate.
 
 ### Testing
 
@@ -160,7 +132,7 @@ Do not try to be creative or funny. Check other applications or web pages in you
 - [LibreTranslate](https://libretranslate.com)
 - [LanguageTool](https://languagetool.org/)
 
-Check common and widely used applications like MS Word, LibreOffice or a web browser to find the translation of terms like "Save as" in your language. Do not try to invent new phrases but keep words consistent.
+Check common and widely used applications like MS Word, LibreOffice or a web browser to find the translation of terms like `Save as` in your language. Do not try to invent new phrases but keep words consistent.
 
 ## Creating a Translation Package
 
