@@ -9,13 +9,24 @@ Also be sure to have a good knowledge of your native language as well as English
 
 ### Tools Installation
 
-You can download a packed version of the _Qt Linguist_ and _lrelease_ programs here: [Little Navmap Downloads - Translations](https://www.littlenavmap.org/downloads/Translations/) to avoid the bloat of a full installation. These save you the confusing official download section of Qt which requires to create an account and also tries to trick you into a commercial version using dark patterns.
+You can download a packed version of the _Qt Linguist_ and _lrelease_ programs here:\
+[Little Navmap Downloads - Translations](https://www.littlenavmap.org/downloads/Translations/)\
+to avoid the bloat of a full installation. These save you the confusing official download section of Qt which requires to create an account and also tries to trick you into a commercial version using dark patterns.
 
-If you'd like to use the full Qt installation:
+<details>
+<summary>
+If you'd like to use the full Qt installation (click arrow to expand).
+</summary>
+
+\
 The fairly hidden Open Source download is [Download Qt for open source use](https://www.qt.io/download-qt-installer-oss) and the installation instructions are [Get and Install Qt with Qt Online Installer](https://doc.qt.io/qt-5/qt-online-installation.html).
 
+\
+![image](https://github.com/user-attachments/assets/71d7a6c2-4aea-4a12-91b0-dd0aca1e4d6e)
+</details>
+
 You can download the _Little Navmap_ sources for the latest version from GitHub. It is not needed but helps
-translating by showing the windows and dialogs in _Qt Linguist_.
+translating by showing sources, windows and dialogs in _Qt Linguist_.
 
 Little Navmap Sources for the current releases 3.0:
 
@@ -35,6 +46,8 @@ There are three projects which contain translatable texts:
 
 Each project contains `.ts` source files e.g. `littlenavmap_XX.ts` for translatable texts which are the files to be edited.
 The files `littlenavmap_XX.qm` are compiled binary files which cannot be edited.
+
+**Important: Edit the `.ts` files only with Qt Linguist. You will make it more difficult than it is using a plain text editor and the result might crash _Little Navmap_.**
 
 #### Option 1: Translation Files sent by EMail
 
@@ -59,12 +72,10 @@ Once done create a pull request on Github. See [here](https://github.com/albar96
 Read this if you'd like to get and update the translation files yourself:\
 [Release Manager](https://doc.qt.io/qt-5/linguist-manager.html)
 
-The `*.ts` are the files where the translations
-will be stored. These are text files and can be saved as a
-`*.qm` by Qt Linguist using the `File` -> `Release` function.
+The `*.ts` are the files where the translations will be stored. These are text files and can be saved as a `*.qm` by Qt Linguist using the `File` -> `Release` function.
 
 Extract the downloaded Zip archives and open _Qt Linguist_ (`...\QtLinguist-win64-5.15.2\linguist.exe` or `.../QtLinguist-macOS-5.15.2/bin/Linguist.app`).
-On Linux the command line tools can be found in `$HOME/Qt/5.15.2/gcc_64/bin`
+On Linux the command line tools can be found in `$HOME/Qt/5.15.2/gcc_64/bin`.
 
 [Qt Linguist manual for translators](http://doc.qt.io/qt-5/linguist-translators.html). 
 **Read this if you are not familiar with _Qt Linguist_.** The linguist uses a quite intelligent and time saving workflow. It is really build to translate thousands of phrases and has a lot of checks and validation logic in it.
@@ -73,6 +84,8 @@ Once done I can add it to the next release or
 build a download package from it which I can put on my webpage and you can also put it on yours.
 
 Users can just add the package to the program directory and the program will show up in their language.
+
+**Always mark a translation as done in Qt Linguist once done. This allows you to easily find new translations if a new version is released.**
 
 ### Testing
 
@@ -83,7 +96,7 @@ Create the `*.qm` files with Qt Linguist using: Main menu -> `File` -> `Release`
 Copy the `atools.qm` and the corresponding 
 `*.qm` for the program (_Little Navconnect_ or _Little Navmap_) into the sub-directory `translations` besides the executable. 
 
-You can force the GUI language of _Little Navmap_ by adding `Language=XX` to the `[Options]` section in the `C:\Users\YOURUSERNAME\AppData\Roaming\ABarthel\little_navmap.ini` or `$HOME/.config/ABarthel/little_navmap.ini` file. `XX` is a two letter language code like `en`, `de` or `fr`.
+You can force the GUI language of _Little Navmap_ by adding `Language=XX` to the `[Options]` section in the `C:\Users\YOURUSERNAME\AppData\Roaming\ABarthel\little_navmap.ini` or `$HOME/.config/ABarthel/little_navmap.ini` file. `XX` is a language code like `en`, `de` or `fr` or `PT_br`.
 
 ### Updating on new Program Versions
 
@@ -108,12 +121,13 @@ I run the `lupdate` tool on the translation files and send you the updates which
 Each button or menu text should have an accelerator or a mnemonic indicated by a `&` in the text. These are the underlined characters in the GUI. In Windows you have to press Alt to see them. They allow to access functions with the keyboard. I.e. `Alt+F` goes opens the file menu. Then press `o` to open a flight plan.
 When you find an `&` you can assign it as it fits best into your language. It is nice if the letters are unique in a menu but not required.
 
-`%1`, `%2`, etc. are placeholders for other information like VOR types, numbers etc. You can change the order of these symbols according to your language.
-Do not translate placeholders like `%dist%`, %alt%` or similar since i use these to add units like _NM_ or _Meters_ into the text.
+`%1`, `%2`, etc. are placeholders for other information like VOR types, numbers etc. You can change the order of these symbols according to your language but do not remove or add new placeholders.
+
+Do not translate placeholders like `%dist%`, %alt%` or similar since I use these to add units like _NM_ or _Meters_ into the text.
 
 You will also find carriage returns in text which are shown as `¶` and have to be kept. Also there is HTML text where you translate only the phases inside the HTML.
 
-If there is a space at the start or end of the text keep the space according to the source.
+If there is a space or a carriage return at the start or end of the text keep these.
 
 You will find very short text snippets like `, `. Keep these as they are. Most languages do not need to translate these.
 
@@ -126,7 +140,7 @@ in sync with the actual buttons or menu items.**
 
 Do not try to be creative or funny. Check other applications or web pages in your language to find common aviation or domain specific translations. 
 
-**Using texts from automatic translators always need to be reviewed. Never take a text as is.**
+**Using texts from automatic translators always need to be reviewed. Never take the results as is.**
 
 **Online translation programs:**
 
