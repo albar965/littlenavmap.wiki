@@ -1,3 +1,7 @@
+**Note that this page is not up-to-date an work in progress.**
+
+----
+
 # Compile Marble
 
 Clone Marble using the `lnm/1.1` branch from my repository clone here: [https://github.com/albar965/marble/tree/lnm/1.1](github.com/albar965/marble/tree/lnm/1.1)
@@ -61,6 +65,18 @@ for i in `find  ~/Projekte/build-marble-debug/src/lib/marble -name *.dylib` ; do
 ```
 
 # Build Instructions for the atools library
+
+---
+
+**Note:**
+
+**The information below is not up to date. Refer to the `*.pro` and `BUILD.txt` files for more information on environment variables used to configure the build process.**
+
+**The actual build process did not change.**
+
+---
+
+# Compile the `atools` Library
 
 Qt development packages of Core, Widgets, XML and SQL are needed with minimum version 5.6.
 GIT command line tools are needed for revision detection but are not required to build.
