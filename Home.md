@@ -6,7 +6,7 @@ This page is for contributors. Refer to the manual linked below if you are a use
 
 * [Home Page](https://albar965.github.io/)
 * [Online User Manuals](https://albar965.github.io/manuals.html)
-* [Support Forum at Avims](https://www.avsim.com/forums/forum/780-little-navmap-little-navconnect-little-logbook-support-forum/)
+* [Support Forum at Avsim](https://www.avsim.com/forums/forum/780-little-navmap-little-navconnect-little-logbook-support-forum/)
 * [Milestones](https://github.com/albar965/littlenavmap/milestones)
 * [Translation Packages](https://albar965.github.io/littlenavmaptranslations.html)
 
