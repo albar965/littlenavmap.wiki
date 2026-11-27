@@ -7,6 +7,8 @@ Also be sure to have a good knowledge of your native language as well as English
 
 **I any case contact me if you plan to translate the program. I'll be glad to assist.**
 
+**A general AI can be of great help translating and I recommend to use one. This also helps to get the right translation for aviation specific terms. Please review the AI translation since AI is not always reliable.**
+
 ### Tools Installation
 
 You can download a packed version of the _Qt Linguist_ and _lrelease_ programs here:\
@@ -19,7 +21,7 @@ If you'd like to use the full Qt installation (click arrow to expand).
 </summary>
 
 \
-The fairly hidden Open Source download is [Download Qt for open source use](https://www.qt.io/download-qt-installer-oss) and the installation instructions are [Get and Install Qt with Qt Online Installer](https://doc.qt.io/qt-5/qt-online-installation.html).
+The fairly hidden Open Source download is [Download Qt for open source use](https://www.qt.io/download-qt-installer-oss) and the installation instructions are [Get and Install Qt with Qt Online Installer](https://doc.qt.io/qt-6/qt-online-installation.html).
 
 \
 ![image](https://github.com/user-attachments/assets/71d7a6c2-4aea-4a12-91b0-dd0aca1e4d6e)
@@ -28,11 +30,11 @@ The fairly hidden Open Source download is [Download Qt for open source use](http
 You can download the _Little Navmap_ sources for the latest version from GitHub. It is not needed but helps
 translating by showing sources, windows and dialogs in _Qt Linguist_.
 
-Little Navmap Sources for the current releases 3.0:
+Little Navmap Sources for the current releases 3.2:
 
-  * https://github.com/albar965/littlenavmap/tree/release/3.0 
-  * https://github.com/albar965/littlenavconnect/tree/release/3.0
-  * https://github.com/albar965/atools/tree/release/4.0
+  * https://github.com/albar965/littlenavmap/tree/release/3.2 
+  * https://github.com/albar965/littlenavconnect/tree/release/3.2
+  * https://github.com/albar965/atools/tree/release/4.2
 
 Click the green button on the top right and select `Download`.
 
@@ -67,17 +69,17 @@ Once done create a pull request on Github. See [here](https://github.com/albar96
 
 ### Translation Process
 
-[Overview of the Translation Process](http://doc.qt.io/qt-5/linguist-overview.html).
+[Overview of the Translation Process](http://doc.qt.io/qt-6/linguist-overview.html).
 
 Read this if you'd like to get and update the translation files yourself:\
-[Release Manager](https://doc.qt.io/qt-5/linguist-manager.html)
+[Release Manager](https://doc.qt.io/qt-6/linguist-manager.html)
 
 The `*.ts` are the files where the translations will be stored. These are text files and can be saved as a `*.qm` by Qt Linguist using the `File` -> `Release` function.
 
-Extract the downloaded Zip archives and open _Qt Linguist_ (`...\QtLinguist-win64-5.15.2\linguist.exe` or `.../QtLinguist-macOS-5.15.2/bin/Linguist.app`).
-On Linux the command line tools can be found in `$HOME/Qt/5.15.2/gcc_64/bin`.
+Extract the downloaded Zip archives and open _Qt Linguist_ (`...\QtLinguist-win64-6.12.0\linguist.exe` or `.../QtLinguist-macOS-6.12.0/bin/Linguist.app`).
+On Linux the command line tools can be found in `$HOME/Qt/6.12.0/gcc_64/bin`.
 
-[Qt Linguist manual for translators](http://doc.qt.io/qt-5/linguist-translators.html). 
+[Qt Linguist manual for translators](http://doc.qt.io/qt-6/linguist-translators.html). 
 **Read this if you are not familiar with _Qt Linguist_.** The linguist uses a quite intelligent and time saving workflow. It is really build to translate thousands of phrases and has a lot of checks and validation logic in it.
 
 Once done I can add it to the next release or 
