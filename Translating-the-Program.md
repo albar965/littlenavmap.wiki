@@ -125,9 +125,9 @@ When you find an `&` you can assign it as it fits best into your language. It is
 
 `%1`, `%2`, etc. are placeholders for other information like VOR types, numbers etc. You can change the order of these symbols according to your language but do not remove or add new placeholders.
 
-Do not translate placeholders like `%dist%`, %alt%` or similar since I use these to add units like _NM_ or _Meters_ into the text.
+Do not translate placeholders like `%dist%`, `%alt%`, `{hint}` or similar since I use these to add units like _NM_ or _Meters_ into the text. You can tell an AI model to not translate these.
 
-You will also find carriage returns in text which are shown as `¶` and have to be kept. Also there is HTML text where you translate only the phases inside the HTML.
+You will also find carriage returns in text which are shown as `¶` and have to be kept. Also there is HTML text where you translate only the phases inside the HTML. AI is great for translating only the text and ignore the HTML tags.
 
 If there is a space or a carriage return at the start or end of the text keep these.
 
@@ -136,19 +136,20 @@ You will find very short text snippets like `, `. Keep these as they are. Most l
 **It is important that placeholders like `%1` are kept in the text. The order is not important.**
 
 **Phrases referring to menu items or buttons in the program are typically enclosed in double quotes `"`. Keep the references
-in sync with the actual buttons or menu items.**
+in sync with the actual buttons or menu items in the program. AI usually does not translate these, so you have to check manually.**
 
 ## About Translating Texts
 
 Do not try to be creative or funny. Check other applications or web pages in your language to find common aviation or domain specific translations. 
 
-**Using texts from automatic translators always need to be reviewed. Never take the results as is.**
+**Using texts from automatic translators or general AI always need to be reviewed. Do not take the results as is.**
 
 **Online translation programs:**
 
 - [DeepL](https://www.deepl.com/translator)
 - [LibreTranslate](https://libretranslate.com)
 - [LanguageTool](https://languagetool.org/)
+- [ChatGPT](https://chatgpt.com), [Claude](https://claude.ai), [DeepSeek](https://chat.deepseek.com), [Duck.ai](https://duck.ai) and others.
 
 Check common and widely used applications like MS Word, LibreOffice or a web browser to find the translation of terms like `Save as` in your language. Do not try to invent new phrases but keep words consistent.
 
