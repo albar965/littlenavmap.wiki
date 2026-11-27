@@ -69,7 +69,7 @@ Once done create a pull request on Github. See [here](https://github.com/albar96
 
 ### Translation Process
 
-[Overview of the Translation Process](http://doc.qt.io/qt-6/linguist-overview.html).
+[Qt Linguist Manual](https://doc.qt.io/qt-6/qtlinguist-index.html).
 
 Read this if you'd like to get and update the translation files yourself:\
 [Release Manager](https://doc.qt.io/qt-6/linguist-manager.html)
